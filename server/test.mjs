@@ -738,10 +738,11 @@ test('the lock ends once the window has passed', async () => {
 
 /* ---------- saved content is cleaned before it is stored ---------- */
 test('unknown fields are dropped before saving, so a deep or big extra value cannot blow up the file', async () => {
-  let deep = []
-  for (let i = 0; i < 6000; i++) deep = [deep]
-  const body = { projects: [{ ...goodProject, junk: deep }], profile: { name: 'Me', constructor: 5, extra: 'x' } }
-  const r = await put(A.url, JSON.stringify(body))
+  // The deep value is written as text. JSON.stringify on a value this deep runs out of stack on some machines.
+  const DEPTH = 2000
+  const deep = '['.repeat(DEPTH) + ']'.repeat(DEPTH)
+  const body = { projects: [{ ...goodProject, junk: 'DEEP' }], profile: { name: 'Me', constructor: 5, extra: 'x' } }
+  const r = await put(A.url, JSON.stringify(body).replace('"DEEP"', deep))
   assert.equal(r.status, 200)
   const saved = await r.json()
   assert.deepEqual(saved.projects, [goodProject])

@@ -1,0 +1,124 @@
+/* ---------- shared ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1rem;
+  border: 1.5px solid currentColor;
+  transition:
+    transform 0.35s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.btn.solid {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+.acts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* "Change theme" and "Change music": two small pills, on the cover and under the music player */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick button {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-weight: 650;
+  font-size: 0.92rem;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.quick button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.hero-side .acts {
+  justify-content: flex-end;
+}
+
+.giant {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  font-size: 18vw;
+  padding: 0.06em 0 0.2em;
+  overflow: hidden;
+  user-select: none;
+}
+.giant span {
+  display: inline-block;
+  font-variation-settings:
+    'wdth' var(--g-wdth),
+    'wght' var(--g-wght);
+  will-change: transform;
+}
+/* the season's lean. Kinetic takes it off for a moment while it measures the letters. */
+.giant {
+  letter-spacing: var(--g-track);
+  transform: skewX(var(--g-slant));
+}
+
+.sec-head {
+  padding: 0 var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 5vw;
+  flex-wrap: wrap;
+  margin-bottom: clamp(36px, 6vw, 90px);
+}
+.sec-head p {
+  max-width: 36ch;
+  font-size: 1.1rem;
+}
+.flip-text {
+  font-size: clamp(3.2rem, 11vw, 12rem);
+  font-weight: var(--h-wght);
+  font-stretch: var(--h-stretch);
+  line-height: 0.85;
+  letter-spacing: var(--h-track);
+  perspective: 900px;
+  rotate: var(--h-rot);
+  transform-origin: 0 100%;
+}
+.flip-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.22em;
+}
+/* the condensed 800 face with negative tracking squeezes the space between words ("Browseragent"),
+   so big headings in it get extra word spacing. FlipText already spaces its words with the gap above. */
+.face h3,
+.face.back h4,
+.job h3,
+.more h3,
+.tile-face b,
+.tile-face span,
+.stand .n {
+  word-spacing: 0.14em;
+}
+.flip-text .w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.flip-text .ch {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+}

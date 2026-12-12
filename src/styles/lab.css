@@ -1,0 +1,243 @@
+/* ---------- look and sound picker ---------- */
+.lab {
+  position: fixed;
+  z-index: 60;
+  top: 76px;
+  right: 16px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100svh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #111;
+  color: #fff;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+.lab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+.lab-head h2 {
+  font-size: inherit;
+  font-weight: 700;
+}
+.lab-head button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+.lab-note {
+  font-size: 0.86rem;
+  opacity: 0.65;
+  margin-top: 4px;
+}
+.lab h3 {
+  margin: 20px 0 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0.65;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.swatches button {
+  display: grid;
+  gap: 6px;
+  padding: 7px 7px 8px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.07);
+}
+.swatches i {
+  height: 44px;
+  border-radius: 9px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chips button {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.9rem;
+  border: 1.5px solid transparent;
+}
+/* the song list is last and compact: two columns, name over mood */
+.songs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.songs button {
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: left;
+  border: 1.5px solid transparent;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+.songs span {
+  font-size: 0.74rem;
+  opacity: 0.6;
+}
+.lab button.on {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+.lab-reset {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  opacity: 0.8;
+}
+.lab-sound {
+  width: 100%;
+  margin-top: 18px;
+  height: 46px;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+}
+/* Automatic is a switch, and the season on screen is a solid accent chip marked "Now" */
+.lab-auto {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid transparent;
+  text-align: left;
+}
+.lab-auto span {
+  font-weight: 700;
+}
+.lab-auto em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.lab-auto i {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.25s;
+}
+.lab-auto i::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.25s var(--ease);
+}
+.lab .lab-auto.on {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent);
+}
+.lab-auto.on i {
+  background: var(--accent);
+}
+.lab-auto.on i::after {
+  left: 21px;
+  background: var(--on-accent);
+}
+.lab-seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 8px 0 7px;
+}
+.lab-seasons button {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid transparent;
+}
+.lab-seasons b {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.lab-seasons span {
+  font-size: 0.74rem;
+  line-height: 1.2;
+  opacity: 0.7;
+}
+.lab .lab-seasons button.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.lab-seasons .on span {
+  opacity: 0.9;
+}
+.lab-seasons em {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.lab-music {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+.lab-music h3 {
+  margin: 0;
+}
+.lab-music button {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.lab-group {
+  margin: 12px 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}

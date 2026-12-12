@@ -1,0 +1,442 @@
+// All the text on the page. A section saved from the admin page replaces the built-in one
+// (applyContent.ts).
+import type { GitHubData, Project, Skill, SkillRow } from './types.ts'
+
+export const profile = {
+  name: 'Raghavendra',
+  fullName: 'Raghavendra Linga',
+  role: 'Software engineer',
+  city: 'Bengaluru',
+  email: 'lingaraghawendra@gmail.com',
+  github: 'https://github.com/Raghavendra1729-cell',
+  linkedin: 'https://www.linkedin.com/in/raghavendra-linga/',
+  leetcode: 'https://leetcode.com/u/Raghavendra-1729-cell/',
+  resume: '/resume.pdf',
+  // A second picture shown inside a circle that follows the cursor over the cover photo.
+  // Put the file in public/ and write its path here, e.g. '/photo-hover.jpg'.
+  photoHover: '/photo-hover.jpg',
+}
+
+// The year I graduate. Both programmes run from August 2024 to August 2028.
+export const classOf = '2028'
+
+// The open source section is hidden for now: the merged pull requests are small Hacktoberfest
+// ones. Set this to true and the section comes back, with its data, between CP and About.
+export const SHOW_OPEN_SOURCE = false
+
+// The kinds of roles I am looking for, shown as tags on the cover
+export const roles = ['Backend systems', 'AI engineering', 'AI infrastructure', 'FDE']
+
+export const experience = [
+  {
+    role: 'Teaching assistant, Advanced DSA',
+    place: 'Scaler School of Technology, Bengaluru',
+    when: 'Nov 2026 to now',
+    points: [
+      'I coach 30 students in the Advanced DSA labs and guide each one to a correct, efficient solution of their own.',
+      'I meet students one-on-one, track their progress and give clear feedback on correctness, time complexity and code quality.',
+      'I explain the trade-offs between approaches, so they learn to choose a solution and defend it.',
+    ],
+  },
+  {
+    role: 'Teaching assistant, DSA',
+    place: 'Scaler School of Technology, Bengaluru',
+    when: 'Mar 2026 to Jun 2026',
+    points: [
+      'Mentored 23 students in weekly one-on-one sessions, tracking each one and closing their individual gaps.',
+      'Led DSA and OOP practice sessions twice a week, with code review on correctness, complexity and quality.',
+      'Coached students to debug step by step and solve problems themselves instead of reading solutions.',
+    ],
+  },
+]
+
+// The two big lines on the cover
+export const cover = ['Best at getting', 'sh*t done.']
+
+// To add a photo to a tile: put the file in public/achievements and write its path in image,
+// e.g. '/achievements/deans-2025.jpg'
+export const achievements = [
+  {
+    big: '2025',
+    small: "Dean's List",
+    back: "Made the Dean's List at Scaler School of Technology with a CGR above 9 out of 10.",
+    image: '',
+  },
+  {
+    big: '2026',
+    small: "Dean's List",
+    back: "Made the Dean's List at Scaler School of Technology for the second year running.",
+    image: '',
+  },
+  {
+    big: 'Winner',
+    small: 'CP Night Out',
+    back: "Won CP Night Out, Scaler's all-night competitive programming contest.",
+    image: '',
+  },
+]
+
+// The keyboard. Each row is one group, laid out like the rows of a real keyboard.
+// key is the short label on the keycap.
+export const skillRows: SkillRow[] = [
+  {
+    group: 'Languages and fundamentals',
+    keys: [
+      {
+        key: 'Py',
+        name: 'Python',
+        note: 'My main language. Diablo, the HTTP server, the browser agent and Sasta Ollama are all Python.',
+      },
+      {
+        key: 'C++',
+        name: 'C++',
+        note: 'Everything in competitive programming, my CSES solutions and a threaded file server.',
+      },
+      { key: 'Java', name: 'Java', note: 'Low level design practice and Spring Boot backends.' },
+      { key: 'JS', name: 'JavaScript', note: 'A Chrome extension for CSES and several Node.js backends.' },
+      { key: 'TS', name: 'TypeScript', note: "Khaao's frontend, the Sasta Ollama debugger and this site." },
+      { key: 'SQL', name: 'SQL', note: 'Schemas and queries in PostgreSQL and MySQL across my projects.' },
+      { key: 'Go', name: 'Go', note: 'The backend of Khaao, the canteen ordering app.' },
+      {
+        key: 'DSA',
+        name: 'Data structures and algorithms',
+        note: 'More than 1000 problems solved. I also teach it as a teaching assistant.',
+      },
+      {
+        key: 'OOP',
+        name: 'Object oriented programming',
+        note: 'I run practice sessions on it and wrote a small notes site for revision.',
+      },
+      {
+        key: 'LLD',
+        name: 'Low level design',
+        note: 'Class design, SOLID and design patterns, practised on interview style problems.',
+      },
+      {
+        key: 'HLD',
+        name: 'High level design',
+        note: 'Consistent hashing, sharding and batched writes, tried out for real in my typeahead system.',
+      },
+      {
+        key: 'OS',
+        name: 'Operating systems and networks',
+        note: 'Processes, scheduling, memory and TCP. I wrote revision notes for both.',
+      },
+    ],
+  },
+  {
+    group: 'Backend and web',
+    keys: [
+      { key: 'Fast', name: 'FastAPI', note: 'The API layer of Diablo, the typeahead system and Sasta Ollama.' },
+      { key: 'Node', name: 'Node.js', note: 'Backends for Lost-n-Found and Hostel Hub.' },
+      { key: 'Exp', name: 'Express.js', note: 'The REST layer of my Node.js backends.' },
+      { key: 'Boot', name: 'Spring Boot', note: 'An e-commerce backend with cart, orders and Razorpay payments.' },
+      { key: 'Rct', name: 'React', note: 'Frontends for Khaao, Persona AI and this site.' },
+      { key: 'Next', name: 'Next.js', note: 'My previous portfolio, with its own admin panel.' },
+      { key: 'TW', name: 'Tailwind CSS', note: 'Styling for most of my React frontends.' },
+      { key: 'Sio', name: 'Socket.IO', note: 'Real-time chat between finder and owner in Lost-n-Found.' },
+      { key: 'REST', name: 'REST APIs', note: 'Designing and documenting the endpoints behind every backend here.' },
+      {
+        key: 'Sock',
+        name: 'Sockets',
+        note: 'I wrote an HTTP/1.1 server straight on TCP sockets twice, in Python and in C++.',
+      },
+      { key: 'HTTP', name: 'HTTP', note: 'Keep-alive, streaming and request parsing, all implemented by hand.' },
+      {
+        key: 'Thrd',
+        name: 'Multi-threading',
+        note: 'Thread pools, bounded queues and one-thread-per-connection servers.',
+      },
+    ],
+  },
+  {
+    group: 'Data and AI',
+    keys: [
+      { key: 'PG', name: 'PostgreSQL', note: 'Khaao, the typeahead system, and a product search that uses pgvector.' },
+      { key: 'MyS', name: 'MySQL', note: 'Database coursework and query practice.' },
+      { key: 'Mdb', name: 'MongoDB', note: 'Lost-n-Found, Hostel Hub and an e-commerce API.' },
+      { key: 'Rds', name: 'Redis', note: 'Three cache nodes behind a consistent-hash ring in the typeahead system.' },
+      { key: 'Qdr', name: 'Qdrant', note: 'Vector search behind Diablo and my document question-answering app.' },
+      {
+        key: 'RAG',
+        name: 'Retrieval pipelines',
+        note: 'Hybrid dense and keyword retrieval, so Diablo answers from my real resume and code.',
+      },
+      { key: 'LC', name: 'LangChain', note: 'Multi-tool agents built during my AI engineering coursework.' },
+      {
+        key: 'LLM',
+        name: 'LLM APIs',
+        note: 'Hugging Face, Gemini and Meta models, called from agents and from a Chrome extension.',
+      },
+      {
+        key: 'VLM',
+        name: 'Vision models',
+        note: 'Qwen2.5-VL reads screenshots and decides the next click for my browser agent.',
+      },
+      {
+        key: 'MLX',
+        name: 'Apple MLX',
+        note: 'A hand-written decode loop and prefix cache for running models on a Mac in Sasta Ollama.',
+      },
+      { key: 'PW', name: 'Playwright', note: 'The hands of my browser agent.' },
+    ],
+  },
+  {
+    group: 'Cloud and DevOps',
+    keys: [
+      {
+        key: 'Dkr',
+        name: 'Docker',
+        note: 'Images for PlaceTrack, and local Redis and PostgreSQL for everything else.',
+      },
+      { key: 'K8s', name: 'Kubernetes', note: 'PlaceTrack runs on a cluster behind an Ingress, with health probes.' },
+      { key: 'Helm', name: 'Helm', note: 'One chart that deploys the whole PlaceTrack app.' },
+      { key: 'TF', name: 'Terraform', note: 'The AWS network and cluster for PlaceTrack, written as code.' },
+      {
+        key: 'GHA',
+        name: 'GitHub Actions',
+        note: 'A five-job pipeline: tests, image build, security scan and deploy.',
+      },
+      { key: 'AWS', name: 'AWS', note: 'VPC and EKS for my DevOps capstone.' },
+      { key: 'Prom', name: 'Prometheus', note: 'Metrics from the PlaceTrack pods.' },
+      { key: 'Graf', name: 'Grafana', note: 'Dashboards on top of those metrics.' },
+      { key: 'Lnx', name: 'Linux', note: 'Where everything I build ends up running.' },
+      { key: 'Git', name: 'Git', note: 'Every project on this page is on GitHub.' },
+    ],
+  },
+]
+export const spaceKey: Skill = {
+  key: 'Distributed systems',
+  name: 'Distributed systems',
+  note: 'CAP, consistent hashing, sharding, replication and load balancing. The space bar, because everything else rests on it.',
+}
+
+// Pull requests whose repo or title matches this are counted but not listed one by one
+export const smallFixes = /hacktober|code-contribution|duck/i
+
+// Shown if GitHub cannot be reached. The live list replaces it.
+export const githubFallback: GitHubData = {
+  repos: 48,
+  prs: [
+    {
+      title: 'Completed the 90 percent of project',
+      repo: 'Shrivalkumar/HostelHub',
+      date: '2025-05-24',
+      url: 'https://github.com/Shrivalkumar/HostelHub',
+    },
+    {
+      title: 'Add String ATOI in Java',
+      repo: 'x0lg0n/Code-Contribution',
+      date: '2024-10-27',
+      url: 'https://github.com/x0lg0n/Code-Contribution',
+    },
+    {
+      title: 'Add String ATOI in Java',
+      repo: 'MTalhaofc/HacktoberFest-2024',
+      date: '2024-10-27',
+      url: 'https://github.com/MTalhaofc/HacktoberFest-2024',
+    },
+    {
+      title: 'Add String to Integer(atoi) in Java',
+      repo: 'simranlotey/Hacktoberfest',
+      date: '2024-10-26',
+      url: 'https://github.com/simranlotey/Hacktoberfest',
+    },
+    {
+      title: 'Sum of Two Numbers in Java',
+      repo: 'AkhzarFarhan/HactoberFest-2025',
+      date: '2024-10-22',
+      url: 'https://github.com/AkhzarFarhan/HactoberFest-2025',
+    },
+    {
+      title: 'Added String_ATOI in Java',
+      repo: 'Prem-Kumar-Dev/hacktoberfest2024-project',
+      date: '2024-10-22',
+      url: 'https://github.com/Prem-Kumar-Dev/hacktoberfest2024-project',
+    },
+    {
+      title: 'Duck Added',
+      repo: 'zenika-open-source/the-duck-gallery',
+      date: '2024-10-22',
+      url: 'https://github.com/zenika-open-source/the-duck-gallery',
+    },
+  ],
+}
+export const githubUser = 'Raghavendra1729-cell'
+
+export const projects: Project[] = [
+  {
+    id: 'diablo',
+    title: 'Diablo',
+    line: 'An AI assistant that answers questions about me and books interviews on my calendar.',
+    year: '2026',
+    tags: ['FastAPI', 'Qdrant', 'Voice'],
+    detail:
+      'Ask it about my projects by phone or chat. It looks up my resume and repos first, then answers, and it can book a real slot on my calendar. Speech-to-text mangles email addresses, so I clean them up before the model sees them.',
+    stats: ['25 of my repos indexed', 'Books real interview slots'],
+    links: [
+      { label: 'Talk to it', href: 'https://raghav-1729-diablo-ai-agent.hf.space' },
+      { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Diablo' },
+    ],
+    viz: 'voice',
+    repo: 'Diablo',
+  },
+  {
+    id: 'sasta-ollama',
+    title: 'Sasta Ollama',
+    line: 'A local AI chat server for Macs that shows every word the model considered.',
+    year: '2026',
+    tags: ['Apple MLX', 'FastAPI', 'React'],
+    detail:
+      "I wrote the generation loop by hand on Apple's MLX instead of calling a ready-made one. A cache reuses the work done on a repeated system prompt, so the first word appears 22 to 50 times faster on my M2 and the output stays identical.",
+    stats: ['22 to 50 times faster first token', '19 backend tests'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/sasta-ollama' }],
+    viz: 'tokens',
+    repo: 'sasta-ollama',
+  },
+  {
+    id: 'http-server',
+    title: 'HTTP/1.1 server',
+    line: 'A web server built from raw sockets that handles many visitors at once.',
+    year: '2026',
+    tags: ['Python', 'Sockets', 'Thread pool'],
+    detail:
+      'No framework and no libraries. Ten worker threads share the connections, and I wrote the protocol by hand: keep-alive, streaming big files in chunks, and blocking path tricks like ../ and bad Host headers.',
+    stats: ['10 worker threads', '18 checks run by 3 clients at once'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Multithreaded-Http-Server' }],
+    viz: 'server',
+    repo: 'Multithreaded-Http-Server',
+  },
+  {
+    id: 'browser-agent',
+    title: 'Browser agent',
+    line: 'An AI agent that looks at a web page and operates the browser itself.',
+    year: '2026',
+    tags: ['Python', 'Playwright', 'Vision model'],
+    detail:
+      'It takes a screenshot, a vision model picks one action such as a click or typing, and Playwright runs it. The hard part was stopping it from looping forever, so it has a 25-step cap, retries when the model fails, and a stop when it repeats itself.',
+    stats: ['25-step safety limit', '7 actions to choose from'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT' }],
+    viz: 'agent',
+    repo: 'WEB-AUTOMATION-AGENT',
+  },
+  {
+    id: 'placetrack',
+    title: 'PlaceTrack',
+    line: 'A job tracker shipped through a full automated test, scan and deploy pipeline.',
+    year: '2026',
+    tags: ['Docker', 'Kubernetes', 'GitHub Actions'],
+    detail:
+      'The app is simple. The work is around it: every push runs the tests, builds Docker images, scans them for security holes and publishes them, ready for Kubernetes. My first scan failed on both images, so I upgraded the old packages until both came back clean.',
+    stats: ['16 automated tests', '5 pipeline jobs'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/placetrack-devops-capstone' }],
+    viz: 'pipeline',
+    repo: 'placetrack-devops-capstone',
+  },
+  {
+    id: 'typeahead',
+    title: 'Typeahead',
+    line: 'A search-suggestion engine that spreads its cache across three Redis servers.',
+    year: '2026',
+    tags: ['FastAPI', 'Redis', 'PostgreSQL'],
+    detail:
+      'A hash ring gives every prefix one home among three Redis servers. Saving each search straight to the database would be slow, so I collect them in memory and write in batches, and a background job refreshes the trending list every 30 seconds.',
+    stats: ['3 Redis cache nodes', '20,000 real queries seeded'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Typeahead-System' }],
+    viz: 'search',
+    repo: 'Typeahead-System',
+  },
+]
+
+// Shown as a plain list under the cards
+export const moreProjects = [
+  {
+    title: 'Khaao',
+    line: 'Canteen ordering app with live order updates',
+    stack: 'Go, React, PostgreSQL',
+    href: 'https://github.com/Raghavendra1729-cell/Khaao',
+  },
+  {
+    title: 'Sasta NotebookLM',
+    line: 'Upload documents and ask questions about them',
+    stack: 'Gemini, Qdrant',
+    href: 'https://sasta-notebook-lm-frontend.vercel.app/',
+  },
+  {
+    title: 'CSES Bookmarker',
+    line: 'Chrome extension with notes, timers and code reviews',
+    stack: 'JavaScript',
+    href: 'https://github.com/Raghavendra1729-cell/CSES-BOOKMARKER',
+  },
+  {
+    title: 'PaisaMatch',
+    line: 'Matches orders, settlements and bank deposits',
+    stack: 'Python, hackathon',
+    href: 'https://github.com/Raghavendra1729-cell/razor_pay-hackathon',
+  },
+  {
+    title: 'Lost-n-Found',
+    line: 'Lost and found board with matching and chat',
+    stack: 'Node.js, MongoDB',
+    href: 'https://lost-n-found-sandy.vercel.app/',
+  },
+  {
+    title: 'bserve',
+    line: 'Threaded file server for a small binary protocol',
+    stack: 'C++',
+    href: 'https://github.com/Raghavendra1729-cell/CPP_SERVER',
+  },
+]
+
+// Competitive programming. Add the profile link in href; a row without one is not clickable.
+export const cp = [
+  {
+    site: 'LeetCode',
+    big: '1850',
+    note: '1000+ solved, 365-day badge',
+    href: 'https://leetcode.com/u/Raghavendra-1729-cell/',
+  },
+  {
+    site: 'CodeChef',
+    big: '3 star',
+    note: 'Highest rating 1661',
+    href: 'https://www.codechef.com/users/raghav1729420',
+  },
+  { site: 'AtCoder', big: '1070', note: 'Highest rating', href: 'https://atcoder.jp/users/Raghav1729' },
+  {
+    site: 'Codeforces',
+    big: 'Pupil',
+    note: '',
+    href: 'https://codeforces.com/profile/Raghav1729420',
+  },
+]
+
+export const bio = [
+  'I study computer science at Scaler School of Technology in Bengaluru, and I am doing a BSc from BITS Pilani alongside it.',
+  'I like starting one layer lower than I need to. Before I used a web framework I wrote an HTTP server on raw sockets, and before I called a model API I wrote the decode loop myself. It is slower at first, but after that I know what breaks and why.',
+]
+
+export const facts = [
+  ['Scaler School of Technology, 2024 to 2028', 'CGR 9.07'],
+  ['BITS Pilani, BSc (Hons) Computer Science, 2024 to 2028', 'CGPA 8.9'],
+  ['Hostel Hub, hackathon', '7th of 150+ teams'],
+  ['Looking for', 'Backend, AI engineering, AI infrastructure and FDE roles'],
+]
+
+// Everything the admin page can edit. The backend sends back only the sections that were saved,
+// and applyContent swaps them in before the page is drawn. The names here are the section names
+// the admin page and the server use, so they must stay as they are.
+export const content = {
+  profile,
+  roles,
+  cover,
+  experience,
+  achievements,
+  skillRows,
+  spaceKey,
+  projects,
+  moreProjects,
+  cp,
+  bio,
+  facts,
+}

@@ -1,0 +1,103 @@
+/* ---------- admin page ---------- */
+.admin {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  display: grid;
+  gap: 16px;
+}
+.admin h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 0.9;
+}
+.admin form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin input,
+.admin textarea {
+  font: inherit;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1.5px solid currentColor;
+  border-radius: 14px;
+  padding: 14px;
+}
+.admin input {
+  flex: 1;
+  min-width: 220px;
+}
+.admin textarea {
+  width: 100%;
+  min-height: 60vh;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+.admin-note {
+  min-height: 1.5em;
+  font-weight: 650;
+}
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.admin-tabs button {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.admin-tabs button.on {
+  background: var(--fg);
+  color: var(--bg);
+}
+.admin-messages {
+  display: grid;
+  gap: 10px;
+}
+.admin-messages li {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid currentColor;
+  display: grid;
+  gap: 4px;
+}
+.admin-messages time {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.admin-messages p {
+  white-space: pre-wrap;
+}
+.admin-msg-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.admin-msg-acts span {
+  font-weight: 650;
+}
+.admin-msg-acts .btn,
+.admin-error .btn {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+.admin-error {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px dashed currentColor;
+  font-weight: 650;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}

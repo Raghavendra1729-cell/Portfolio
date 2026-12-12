@@ -1,22 +1,20 @@
-name: Keep HF Space Alive
+name: Keep the site awake
 
+# A free Hugging Face Space goes to sleep when nobody visits it for two days.
+# This visits it once a day so it stays up.
 on:
   schedule:
-    - cron: '0 0 * * *'   # runs every 24 hours at midnight UTC
-  workflow_dispatch:        # allows manual trigger from GitHub UI
+    - cron: '0 0 * * *'
+  workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping health endpoint
+      - name: Ask the site if it is up
         run: |
-          echo "Pinging https://raghav-1729-portfolio.hf.space/health ..."
-          STATUS=$(curl -o /dev/null -s -w "%{http_code}" https://raghav-1729-portfolio.hf.space/health)
-          echo "Response status: $STATUS"
-          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; then
-            echo "Space is alive."
-          else
-            echo "Unexpected status code: $STATUS"
+          STATUS=$(curl -o /dev/null -s -w "%{http_code}" --max-time 60 https://raghav-1729-portfolio.hf.space/health)
+          echo "Status: $STATUS"
+          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then
             exit 1
           fi

@@ -1,0 +1,252 @@
+/* ---------- hero: the cover ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 96px var(--pad) 40px;
+  overflow: hidden;
+}
+.cover {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 80px);
+  align-items: center;
+}
+.cover-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2.6svh, 30px);
+  min-width: 0;
+}
+.cover h1 {
+  font-weight: inherit;
+  font-size: inherit;
+}
+.cover .giant {
+  text-align: left;
+  padding: 0.05em 0 0.14em;
+}
+.hero-who {
+  display: grid;
+  gap: 4px;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hero-who b {
+  font-size: clamp(1.5rem, 2.3vw, 2.3rem);
+  font-weight: 780;
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-weight: 650;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+}
+/* every tag is a link to the contact section, so it is a pill like the other things that can be pressed */
+.roles a {
+  display: block;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.roles a:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+/* "Open to" is the label of the row: no pill, and an underline on hover instead */
+.roles li:first-child a {
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 4px;
+  font-weight: 500;
+}
+.roles li:first-child a:hover {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.reach {
+  font-size: 1.02rem;
+  font-weight: 500;
+  display: grid;
+  gap: 4px;
+}
+.reach span {
+  display: flex;
+  gap: 18px;
+}
+.reach a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.reach a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.portrait {
+  justify-self: end;
+  width: 100%;
+  max-width: min(440px, 52svh);
+  aspect-ratio: 4 / 5;
+  perspective: 1300px;
+  transform: rotate(3deg);
+}
+.tilt,
+.portrait .flipper {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.portrait .flipper {
+  position: relative;
+  cursor: pointer;
+}
+.side {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+}
+.side.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.side.back {
+  transform: rotateY(180deg);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.side.back b {
+  font-size: clamp(5rem, 16svh, 11rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.75;
+}
+.side.back p {
+  font-weight: 650;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  line-height: 1.2;
+}
+
+/* the photo is tinted with a light colour from the theme so it belongs on the page */
+.duo {
+  background: #fff;
+  isolation: isolate;
+}
+.inner.duo {
+  position: relative;
+}
+.duo > img {
+  filter: grayscale(1) contrast(1.1);
+}
+.duo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: background-color 0.6s;
+}
+/* a circle under the cursor shows the second photo. It grows in when the cursor arrives and shrinks away
+   when it leaves. */
+@property --lens-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+/* the bounce is only on the way in. On the way out it would dip below zero, and a circle with a negative
+   radius is not clipped at all. */
+.side.front {
+  --lens-r: 0px;
+  transition: --lens-r 0.3s ease-in;
+}
+.side.front.lens-on {
+  --lens-r: clamp(84px, 9vw, 130px);
+  transition: --lens-r 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #fff;
+  clip-path: circle(max(0px, var(--lens-r)) at var(--mx, 50%) var(--my, 40%));
+}
+.lens img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lens img:not(.other) {
+  transform: scale(1.12);
+}
+/* the second photo gets the same duotone as the main one, so it never brings in a third colour */
+.lens img {
+  filter: grayscale(1) contrast(1.25);
+}
+.lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  mix-blend-mode: multiply;
+  transition: background-color 0.6s;
+}
+.lens-ring {
+  position: absolute;
+  z-index: 3;
+  left: var(--mx, 50%);
+  top: var(--my, 40%);
+  width: calc(var(--lens-r) * 2);
+  height: calc(var(--lens-r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 0 1.5px var(--on-accent),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.side.front.lens-on .lens-ring {
+  opacity: 1;
+}
+.hero .season-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}

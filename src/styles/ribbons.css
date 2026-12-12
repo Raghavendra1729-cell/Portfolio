@@ -1,0 +1,54 @@
+/* ---------- ribbons ---------- */
+.ribbons {
+  position: relative;
+  z-index: 3;
+  height: clamp(150px, 17vw, 260px);
+  pointer-events: none;
+}
+.ribbon {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  top: 50%;
+  overflow: hidden;
+  padding: clamp(12px, 1.5vw, 22px) 0;
+  transition:
+    background-color 0.6s,
+    color 0.6s;
+}
+.ribbon.r0 {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-50%) rotate(-3.2deg);
+  z-index: 2;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+.ribbon.r1 {
+  background: var(--bg2);
+  color: var(--fg2);
+  transform: translateY(-50%) rotate(2.6deg);
+  outline: 1.5px solid color-mix(in srgb, var(--fg2) 30%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+}
+.track > div {
+  display: flex;
+}
+.track span {
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.3rem, 2.6vw, 2.5rem);
+  font-weight: 750;
+  font-stretch: 78%;
+  white-space: nowrap;
+}
+.track span i {
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0 0.9em;
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+}

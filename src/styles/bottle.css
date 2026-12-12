@@ -1,0 +1,106 @@
+/* ---------- message bottle ---------- */
+.bottle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 55;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+.bottle-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow:
+    0 0 0 1.5px var(--on-accent),
+    0 12px 34px rgba(0, 0, 0, 0.3);
+  animation: bob 3.4s ease-in-out infinite;
+  transition:
+    background-color 0.6s,
+    transform 0.3s var(--ease);
+}
+.bottle-btn:hover {
+  transform: scale(1.08);
+  animation-play-state: paused;
+}
+.bottle.open .bottle-btn {
+  animation: none;
+}
+.bottle-btn svg {
+  width: 34px;
+  height: 34px;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(6deg);
+  }
+}
+.bottle-panel {
+  width: min(340px, calc(100vw - 36px));
+  background: #111;
+  color: #fff;
+  border-radius: 22px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  animation: rise 0.3s var(--ease);
+}
+.bottle-panel > b {
+  font-size: 1.15rem;
+}
+.bottle-panel textarea,
+.bottle-panel input {
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+  resize: none;
+}
+.bottle-panel input {
+  padding: 10px 12px;
+}
+.bottle-panel p {
+  font-size: 0.95rem;
+}
+.bottle-panel p a {
+  text-decoration: underline;
+}
+.bottle-panel button:disabled {
+  opacity: 0.6;
+}
+.bottle-panel textarea::placeholder,
+.bottle-panel input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.bottle-panel .btn.solid {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+  justify-content: center;
+  height: 48px;
+}
+.bottle-links {
+  display: flex;
+  gap: 16px;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.bottle-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

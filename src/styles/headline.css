@@ -1,0 +1,44 @@
+/* ---------- at a glance ---------- */
+.headline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: clamp(30px, 5vw, 70px) var(--pad) clamp(50px, 7vw, 100px);
+  gap: 12px;
+}
+/* number on top, label right under it, so every tile's number sits on the same line
+   and every label starts at the same height, however many lines it takes */
+.headline button {
+  text-align: left;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 22px 22px 24px;
+  border-radius: 26px;
+  border: 1.5px solid currentColor;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s,
+    transform 0.35s var(--ease);
+}
+.headline button:hover {
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-6px);
+}
+.headline b {
+  font-size: clamp(3.4rem, 8.6vw, 9rem);
+  font-weight: 800;
+  font-stretch: 66%;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.headline span {
+  font-size: 1.05rem;
+  font-weight: 550;
+  line-height: 1.25;
+  max-width: 24ch;
+}
+.headline b span {
+  font: inherit;
+}

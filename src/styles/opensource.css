@@ -1,0 +1,50 @@
+/* ---------- open source ---------- */
+.opensource {
+  margin-top: -1px;
+  background: var(--bg2);
+  color: var(--fg2);
+  padding: clamp(40px, 6vw, 90px) 0 clamp(90px, 12vw, 180px);
+  border-radius: 0 0 40px 40px;
+}
+.prs {
+  border-top: 1.5px solid currentColor;
+  margin: 0 var(--pad);
+}
+/* every row is its own grid, so the columns are fixed fractions (no auto) to line up the same in each row */
+.pr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.5fr);
+  gap: 20px;
+  justify-items: start;
+  align-items: baseline;
+  padding: clamp(14px, 1.7vw, 24px) 0;
+  border-bottom: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+  transition:
+    padding 0.4s var(--ease),
+    color 0.3s;
+}
+/* on hover the row becomes an accent pill. Accent text on the light bands failed contrast. */
+.pr:hover {
+  padding-left: 22px;
+  padding-right: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 18px;
+  border-bottom-color: transparent;
+}
+.pr b {
+  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  font-weight: 700;
+  font-stretch: 84%;
+  line-height: 1.1;
+}
+.pr span {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.pr time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  justify-self: end;
+  text-align: right;
+}

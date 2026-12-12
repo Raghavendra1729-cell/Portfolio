@@ -1,0 +1,26 @@
+/* All the styles, one file per part of the page. Colours come from CSS variables set by the theme.
+   The order matters: a later file wins over an earlier one where two rules are equally specific,
+   and responsive.css has to stay last so its media queries can change the rules before it. */
+@import './base.css';
+@import './preloader-cursor.css';
+@import './nav.css';
+@import './lab.css';
+@import './lost.css';
+@import './shared.css';
+@import './hero.css';
+@import './headline.css';
+@import './achievements.css';
+@import './opensource.css';
+@import './ribbons.css';
+@import './seasons.css';
+@import './work.css';
+@import './work-viz.css';
+@import './work-more.css';
+@import './skills.css';
+@import './experience.css';
+@import './bottle.css';
+@import './competitive.css';
+@import './about.css';
+@import './contact.css';
+@import './admin.css';
+@import './responsive.css';

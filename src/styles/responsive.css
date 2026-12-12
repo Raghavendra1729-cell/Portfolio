@@ -1,0 +1,441 @@
+/* ---------- small screens ---------- */
+@media (max-width: 820px) {
+  .eq span {
+    display: none;
+  }
+  .hero {
+    padding-top: 88px;
+  }
+  .cover {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .portrait {
+    order: -1;
+    justify-self: start;
+    max-width: 32vw;
+  }
+  .hero {
+    align-items: flex-start;
+  }
+  .btn {
+    height: 48px;
+    padding: 0 22px;
+  }
+  .skill-top {
+    grid-template-columns: 1fr;
+  }
+  .groups {
+    display: none;
+  }
+  .kb-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+    perspective: none;
+  }
+  .kb {
+    transform: none !important;
+    margin-bottom: 44px;
+    box-shadow:
+      0 14px 0 color-mix(in srgb, var(--bg2) 60%, #000),
+      0 22px 0 color-mix(in srgb, var(--bg2) 40%, #000);
+  }
+  .key i {
+    display: none;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .tile {
+    aspect-ratio: 5 / 4;
+  }
+  /* the flip hint gets its own line under the tags, so a phone card says it can be flipped */
+  .meta em {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+    opacity: 0.8;
+    font-weight: 700;
+  }
+  .headline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pr {
+    grid-template-columns: 1fr auto;
+  }
+  .pr span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .nav {
+    padding-left: 16px;
+  }
+  .stack-item {
+    height: auto;
+    min-height: 0;
+    position: relative;
+    top: 0;
+  }
+  /* A card is as tall as the side it shows. The front is a poster about one screen high, and a
+     flipped card grows to fit its back, so nothing has to scroll inside a card. Both sides sit in
+     the same grid cell. The side facing away gets `contain: size`, which makes it take the cell's
+     height without adding to it. */
+  .scaler {
+    height: auto;
+  }
+  .stack-item .flipper {
+    display: grid;
+    /* one row that follows the content, but also follows a height set on the card while it grows */
+    grid-template-rows: minmax(0, 1fr);
+    height: auto;
+    min-height: max(78vh, 520px);
+  }
+  /* the text takes what it needs and the picture gets the rest of the card (was a fixed 34%,
+     which clipped the pipeline and search pictures) */
+  .face {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .flipper[data-flipped='true'] > .face.front,
+  .flipper:not([data-flipped='true']) > .face.back {
+    contain: size;
+  }
+  .face.back {
+    grid-template-columns: 1fr;
+  }
+  /* the pictures in a smaller box: pipeline steps wrap into rows of pills, search and agent shrink */
+  .viz.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+  }
+  .viz.pipeline div {
+    padding: 8px 14px;
+    gap: 9px;
+    font-size: 0.88rem;
+  }
+  .viz.search {
+    gap: 6px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+  }
+  .viz.search .box {
+    padding: 8px 14px;
+    margin-bottom: 2px;
+  }
+  .viz.search .hit {
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+  .viz.agent .win {
+    width: auto;
+    height: min(84%, 62vw);
+    max-width: 86%;
+  }
+  .viz.tokens {
+    padding: 16px;
+    font-size: 1rem;
+  }
+  .viz.server {
+    padding: 16px 16px 0;
+  }
+  /* the picture box knows its own height, so very short phones drop the last search hit */
+  .viz {
+    container-type: size;
+  }
+  /* the back is one column: the text, then the commits */
+  .face.back {
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  /* the text keeps its full height, so the links never slide over the commits on a short phone */
+  .face.back .back-text {
+    min-height: auto;
+  }
+  .detail {
+    max-width: none;
+  }
+  .face.back .commits {
+    min-height: auto;
+    overflow: visible;
+  }
+  .face.back .commits ol {
+    overflow: visible;
+  }
+  .stand {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 4px;
+  }
+  .stand b {
+    grid-column: 1 / -1;
+  }
+  .job {
+    grid-template-columns: 1fr;
+  }
+  .more .pr time {
+    display: none;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-left {
+    position: static;
+  }
+  .about-pic {
+    max-width: 340px;
+  }
+  .facts li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .facts li span:last-child {
+    text-align: left;
+  }
+}
+/* phones only: three commits and no language stamp keep a flipped card from getting very long.
+   Tablets have the room for all five and the stamp. */
+@media (max-width: 599px) {
+  .commits li:nth-child(n + 4) {
+    display: none;
+  }
+  .commits-foot {
+    display: none;
+  }
+  /* The bottle button floats over the bottom right corner and the page scrolls under it. On a phone
+     it is smaller and closer to the corner, so it only reaches 54px in from the right edge. The few
+     controls that sat at the right end of a row are moved out from under that strip. */
+  .bottle {
+    right: 8px;
+    bottom: 12px;
+  }
+  .bottle-btn {
+    width: 46px;
+    height: 46px;
+  }
+  .bottle-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .bottle-panel {
+    width: min(340px, calc(100vw - 16px));
+  }
+  /* the cover of a phone is full already, so the two quick buttons are only under the music player there */
+  .hero .quick {
+    display: none;
+  }
+  /* "Open profile" starts at the middle of the row instead of ending at the right edge */
+  .stand em {
+    justify-items: start;
+    text-align: left;
+  }
+  /* the player's buttons come before the song name, so the name is what passes under the bottle */
+  .player .now {
+    order: 1;
+  }
+  /* the contact links wrap before they reach the strip (54px, less the 16px page padding, plus a little air) */
+  .links {
+    padding-right: calc(var(--pad) + 44px);
+  }
+}
+@container (max-height: 200px) {
+  .viz.search .hit:last-child {
+    display: none;
+  }
+  .viz.pipeline {
+    gap: 6px;
+    padding: 10px;
+  }
+  .viz.pipeline div {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+/* tablets, 600 to 820 wide: the cover fills the screen. Name and line sit next to the photo,
+   the photo is on the right (never in the middle), the giant lines run full width under them.
+   .cover-text becomes "contents" so its children join the cover grid. The tracks are minmax(0, ...)
+   so the giant text still cannot widen its container. */
+@media (min-width: 600px) and (max-width: 820px) {
+  .cover {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    column-gap: 24px;
+    row-gap: clamp(14px, 2.6svh, 30px);
+    min-height: calc(100svh - 128px);
+    align-items: end;
+  }
+  .cover-text {
+    display: contents;
+  }
+  .hero-who {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .portrait {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    width: min(100%, 42svh);
+    max-width: none;
+  }
+  .cover h1,
+  .roles,
+  .hero-foot {
+    grid-column: 1 / -1;
+  }
+  /* a tablet is tall, so a card that follows the screen height would be half empty */
+  .stack-item .flipper {
+    min-height: max(520px, min(78vh, 660px));
+  }
+  /* the commits panel takes whatever height the text leaves, so the back is filled to the bottom */
+  .face.back {
+    grid-template-rows: auto minmax(auto, 1fr);
+    align-content: stretch;
+  }
+  /* achievements three across instead of three tall full-width tiles */
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile {
+    aspect-ratio: 4 / 5;
+  }
+  .tile-face b {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+  }
+  .tile-face span,
+  .tile-back p {
+    font-size: 1.05rem;
+  }
+}
+
+/* below this width the keyboard does not fit, so it scrolls sideways */
+@media (max-width: 730px) {
+  .kb-wrap {
+    overflow-x: auto;
+  }
+  .kb {
+    min-width: 700px;
+  }
+  .skills .sec-head p::after {
+    content: ' Swipe the keyboard sideways to see all of it.';
+  }
+}
+
+/* big screens: the front of a card is a poster. The title is as big as its column allows, by width
+   and by height. --lines and --letters come from lib/title.ts (lines in the title, and the width of
+   the longest line counted in lowercase letters). */
+@media (min-width: 821px) {
+  .card-text {
+    /* a size container, so the title can use the column's width (cqw) and height (cqh) */
+    container-type: size;
+    /* what has to fit under the title: three lines of description (line-height 1.12) with their top
+       padding, the row of tags with its margin, and the least air I want above the description */
+    --tags-row: 2.4rem;
+    --air: clamp(40px, 6svh, 70px);
+    --under-title: calc(
+      3 * 1.12 * var(--line-font) + var(--line-top) + clamp(14px, 2.4svh, 26px) + var(--tags-row) + var(--air)
+    );
+  }
+  .face.front h3 {
+    /* 228cqw: one counted letter is about 0.415em wide, so the longest line fills about 95% of the column */
+    --by-width: calc(228cqw / var(--letters));
+    /* 0.86 is the title's line-height */
+    --by-height: calc((100cqh - var(--under-title)) / (var(--lines) * 0.86));
+    font-size: clamp(1.2rem, min(var(--by-width), var(--by-height)), 28rem);
+  }
+  /* one line of the title each. They never wrap again, a very long title just gets smaller. */
+  .face.front h3 span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* narrow phones: the nav pill has five things in one row, so it gets a bit tighter */
+@media (max-width: 480px) {
+  .nav {
+    font-size: 0.85rem;
+    padding-left: 14px;
+    max-width: calc(100vw - 16px);
+  }
+  .nav .who {
+    margin-right: 2px;
+  }
+  .nav .look,
+  .nav .menu {
+    padding: 9px 8px;
+  }
+  .eq {
+    padding: 0 12px;
+  }
+  .headline button {
+    padding: 18px 16px 20px;
+  }
+}
+/* the narrowest phones (320 to 359 wide): at the sizes above the pill is 344px wide and the sound
+   button hangs off the screen. Smaller type and tighter spacing bring it to about 300px.
+   The buttons stay 40px tall so they are still easy to tap. */
+@media (max-width: 359px) {
+  .nav {
+    font-size: 0.8rem;
+    gap: 2px;
+    padding-left: 12px;
+  }
+  .nav .who {
+    font-stretch: 100%;
+    margin-right: 4px;
+  }
+  .nav .look,
+  .nav .menu {
+    min-height: 40px;
+    padding: 9px 6px;
+  }
+  .eq {
+    height: 40px;
+    padding: 0 10px;
+  }
+  /* "Achievements" is one long word. In the wide looks (winter, midnight) it ran past the right edge. */
+  .flip-text {
+    font-size: 2.75rem;
+  }
+}
+@media (hover: none) {
+  .cursor {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cursor {
+    display: none;
+  }
+  /* these start hidden and are faded in by an animation, so without it they must just show */
+  .viz.tokens span,
+  .viz.search .hit {
+    opacity: 1;
+  }
+  /* the voice bars stand still, so they get different heights to still look like a wave */
+  .viz.voice i:nth-child(3n) {
+    height: 30%;
+  }
+  .viz.voice i:nth-child(3n + 1) {
+    height: 48%;
+  }
+  .viz.voice i:nth-child(4n) {
+    height: 18%;
+  }
+}

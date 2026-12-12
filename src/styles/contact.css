@@ -1,0 +1,44 @@
+/* ---------- contact ---------- */
+.contact {
+  padding: clamp(90px, 12vw, 180px) 0 48px;
+  overflow: hidden;
+}
+.contact-line {
+  padding: 0 var(--pad);
+  font-size: clamp(1.4rem, 2.7vw, 2.8rem);
+  font-weight: 600;
+  font-stretch: 88%;
+  line-height: 1.12;
+  max-width: 36ch;
+  letter-spacing: -0.012em;
+  margin-bottom: 3vw;
+}
+/* The giant line fits itself to this element's width (Kinetic), so the page padding goes on the
+   element as a margin. It starts at the left like everything else on the page. The line fills 97%
+   of the width, so its right end stays inside the padding too. */
+.contact .giant {
+  margin: 0 var(--pad);
+  text-align: left;
+  /* a letter this big has about 0.04em of empty space on its left, so the line is pulled back by
+     most of that and the ink (not the letter's box) sits on the page padding. Not all of it, because
+     this element clips what sticks out and the narrow monsoon letters have less empty space. */
+  text-indent: -0.03em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding: 0 var(--pad);
+  margin-top: 2vw;
+  font-size: clamp(1.2rem, 1.9vw, 1.8rem);
+  font-weight: 650;
+  font-stretch: 90%;
+}
+.links a {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+.links a:hover {
+  text-decoration-thickness: 3.5px;
+}

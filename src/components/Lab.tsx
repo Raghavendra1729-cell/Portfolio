@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
-import { lookInfo, LOOKS, type Look, type Season } from '../data'
+import { lookInfo, LOOKS, type Look, type LookChoice, type Season } from '../data'
 import { useEscape } from '../hooks/useEscape'
-import type { LookChoice } from '../hooks/useSettings'
 import { songGroups, type SongGroup } from '../lib/songs'
 import { PACKS, songById, songName } from '../sound'
 
@@ -71,8 +70,8 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
         <button onClick={() => close(true)}>Close</button>
       </div>
       <p className="lab-note">
-        The site follows the season by itself. By the calendar it is {nameOf(look.today)} now. Pick another look, song
-        or click sound and it is saved in this browser.
+        The site opens in Paper. Turn Automatic on and it follows the season instead: by the calendar it is{' '}
+        {nameOf(look.today)} now. Pick another look, song or click sound and it is saved in this browser.
       </p>
 
       <h3>Look</h3>

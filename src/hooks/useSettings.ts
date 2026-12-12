@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react'
-import { isLook, isSeason, lookAfter, lookInfo, seasonNow, type Falling, type Look } from '../data'
+import {
+  choiceOf,
+  DEFAULT_LOOK,
+  isSeason,
+  lookAfter,
+  lookInfo,
+  lookOfChoice,
+  seasonNow,
+  type Falling,
+  type Look,
+  type LookChoice,
+} from '../data'
 import { visitSong } from '../lib/songs'
 import { keep, saved } from '../lib/storage'
-
-// 'auto' follows the calendar, 'none' is "Nothing falling" (the calendar's season without its particles)
-export type LookChoice = Look | 'auto' | 'none'
-
-// a saved value that is not a real choice (say, edited by hand) counts as 'auto'
-const savedChoice = (): LookChoice => {
-  const choice = saved('season')
-  return isLook(choice) || choice === 'none' ? choice : 'auto'
-}
 
 /* What the visitor chose in "Look and sound": the look, and maybe another theme, click sound
    or song than the look's own. Each choice is saved in this browser. */
 export function useSettings() {
   // An empty theme, pack or song means "use the look's own".
-  const [choice, setChoice] = useState(savedChoice)
+  const [choice, setChoice] = useState(() => choiceOf(saved('season')))
   const [themePick, setThemePick] = useState(() => saved('theme'))
   const [packPick, setPackPick] = useState(() => saved('pack'))
   const [songPick, setSongPick] = useState(() => saved('song'))
@@ -27,16 +29,16 @@ export function useSettings() {
   // starts from the calendar or from the visitor's own choice again.
   const [passing, setPassing] = useState<Look | null>(null)
 
-  // today is the calendar's season, look is the one on screen
+  // today is the calendar's season (what Automatic follows), look is the one on screen
   const today = seasonNow()
-  const lookFor = (c: LookChoice): Look => (c === 'auto' || c === 'none' ? today : c)
-  const look = passing ?? lookFor(choice)
+  const look = passing ?? lookOfChoice(choice)
   const nothingFalling = choice === 'none' && !passing
   const falling: Falling = nothingFalling || !isSeason(look) ? 'none' : look
   const own = lookInfo(look)
 
-  // the key is still called season, so a choice saved before the two extra looks keeps working
-  useEffect(() => keep('season', choice === 'auto' ? '' : choice), [choice])
+  // the key is still called season, so a choice saved before the two extra looks keeps working.
+  // The default look is not saved: saving nothing already means it.
+  useEffect(() => keep('season', choice === DEFAULT_LOOK ? '' : choice), [choice])
   useEffect(() => keep('theme', themePick), [themePick])
   useEffect(() => keep('pack', packPick), [packPick])
   useEffect(() => keep('song', songPick), [songPick])
@@ -56,7 +58,7 @@ export function useSettings() {
     setPassing(null)
     setChoice(next)
     clearPicks()
-    bringSongOf(lookFor(next))
+    bringSongOf(lookOfChoice(next))
   }
   // the end of the page: on to the next look for now, without saving it and without touching the picks
   const passToNextLook = () => {

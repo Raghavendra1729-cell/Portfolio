@@ -1,6 +1,6 @@
 // Which song plays: the draw for this visit, the order "Next" walks, and the groups shown in
 // "Look and sound".
-import { isLook, lookInfo, LOOKS, seasonNow, type Look } from '../data'
+import { choiceOf, DEFAULT_LOOK, lookInfo, lookOfChoice, LOOKS, type Look } from '../data'
 import { SONGS } from '../sound'
 import { keep, saved } from './storage'
 
@@ -11,21 +11,20 @@ export const draw = (look: Look, not = '') => {
   return list[Math.floor(Math.random() * list.length)] ?? songs[0]
 }
 
-// The look always follows the calendar (or the look the visitor saved), so it stays the
-// same for someone who comes back. The song is drawn per visit: the look's signature song on a
-// browser's first visit, after that a random one of the look's songs, never the same as last
-// visit. The last draw is kept in pf2-drawn, apart from pf2-song (a song the visitor picked, which
+// The look is the one the visitor saved (Paper if none, or the calendar's season for Automatic),
+// so it stays the same for someone who comes back. The song is drawn per visit: the look's
+// signature song on a browser's first visit, after that a random one of the look's songs, never the
+// same as last visit. The last draw is kept in pf2-drawn, apart from pf2-song (a song the visitor picked, which
 // always wins). This runs once per page load, outside React, so Strict Mode cannot draw twice.
 export const visitSong = (() => {
   try {
-    const pick = saved('season')
-    const look: Look = isLook(pick) ? pick : seasonNow()
+    const look = lookOfChoice(choiceOf(saved('season')))
     const last = saved('drawn')
     const id = last ? draw(look, last) : lookInfo(look).songs[0]
     keep('drawn', id)
     return id
   } catch {
-    return lookInfo(seasonNow()).songs[0]
+    return lookInfo(DEFAULT_LOOK).songs[0]
   }
 })()
 

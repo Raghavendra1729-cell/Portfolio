@@ -1,4 +1,4 @@
-import type { Look, LookInfo, Season } from './types.ts'
+import type { Look, LookChoice, LookInfo, Season } from './types.ts'
 
 // Every look the site has, in the order the picker shows them and "Change theme" walks them:
 // the four seasons, then the two that are not seasons. Each one is a theme (themes.ts), songs
@@ -44,7 +44,14 @@ export const LOOKS: LookInfo[] = [
 
 const SEASONS: Season[] = ['winter', 'spring', 'monsoon', 'autumn']
 
+// what a visitor who has saved nothing gets
+export const DEFAULT_LOOK: Look = 'paper'
+
 export const isLook = (value: string): value is Look => LOOKS.some((look) => look.id === value)
+// What a saved pf2-season value means. An empty or unknown value (nothing saved, or edited by hand)
+// means the default look, so Automatic has to be saved as 'auto'.
+export const choiceOf = (value: string): LookChoice =>
+  isLook(value) || value === 'auto' || value === 'none' ? value : DEFAULT_LOOK
 // only a season has something falling over the cover
 export const isSeason = (look: Look): look is Season => (SEASONS as Look[]).includes(look)
 
@@ -62,3 +69,7 @@ export function seasonNow(): Season {
   if (m <= 8) return 'monsoon'
   return 'autumn'
 }
+
+// the look a choice puts on screen
+export const lookOfChoice = (choice: LookChoice): Look =>
+  choice === 'auto' || choice === 'none' ? seasonNow() : choice

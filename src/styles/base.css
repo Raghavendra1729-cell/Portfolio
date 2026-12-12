@@ -1,11 +1,11 @@
 :root {
-  --bg: #1b2ff5;
-  --fg: #ffffff;
-  --bg2: #070b24;
-  --fg2: #ffffff;
-  --accent: #ffe14a;
-  --on-accent: #070b24;
-  --tint: #ffe14a;
+  --bg: #f1eee7;
+  --fg: #121212;
+  --bg2: #121212;
+  --fg2: #f1eee7;
+  --accent: #ff3d1a;
+  --on-accent: #121212;
+  --tint: #f1eee7;
   --pad: clamp(16px, 4vw, 64px);
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
 }

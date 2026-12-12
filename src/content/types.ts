@@ -25,6 +25,8 @@ export type GitHubData = { repos: number; prs: PullRequest[] }
 export type Season = 'winter' | 'spring' | 'monsoon' | 'autumn'
 // a look is a season, or one of the two looks that are not seasons
 export type Look = Season | 'midnight' | 'paper'
+// 'auto' follows the calendar, 'none' is "Nothing falling" (the calendar's season without its particles)
+export type LookChoice = Look | 'auto' | 'none'
 // what falls over the cover: a season, or 'none' for "Nothing falling"
 export type Falling = Season | 'none'
 // fx is the one word the picker shows under the name

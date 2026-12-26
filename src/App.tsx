@@ -30,11 +30,11 @@ import { Work } from './sections/Work'
 // and above the contact section
 const RIBBONS_TOP = {
   a: ['Python', 'C++', 'FastAPI', 'Redis', 'PostgreSQL', 'Docker', 'Kubernetes'],
-  b: ['HTTP servers', 'Voice agents', 'Browser agents', 'Thread pools', 'Raw sockets', 'Local LLMs'],
+  b: ['HTTP servers', 'Chat agents', 'Browser agents', 'Thread pools', 'Raw sockets', 'Local LLMs'],
 }
 const RIBBONS_BOTTOM = {
-  a: ['Backend systems', 'AI engineering', 'AI infrastructure', 'Forward deployed engineering'],
-  b: ['Say hello', 'Write to me', 'Let us build', 'Say hello', 'Write to me'],
+  a: ['Backend systems', 'AI engineering', 'AI infrastructure', 'FDE'],
+  b: ['Say hello', 'Write to me', 'Say hello', 'Write to me'],
 }
 
 // only the home page exists. Any other path shows the home page with a small note.

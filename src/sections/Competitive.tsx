@@ -107,7 +107,7 @@ export function Competitive() {
   return (
     <section className="numbers" id="cp" ref={ref}>
       <SectionHead title="Competitive programming">
-        More than 1000 problems solved, at least one every day for a year. {pressWord} a row to open my profile on that
+        I practise regularly and take part in contests on these four sites. {pressWord} a row to open my profile on that
         site.
       </SectionHead>
       <div className="stands">

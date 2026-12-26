@@ -5,7 +5,7 @@ import type { CpSite, GitHubData, Project, Skill, SkillRow } from './types.ts'
 export const profile = {
   name: 'Raghavendra',
   fullName: 'Raghavendra Linga',
-  role: 'Software engineer',
+  role: 'Computer science student',
   city: 'Bengaluru',
   email: 'lingaraghawendra@gmail.com',
   github: 'https://github.com/Raghavendra1729-cell',
@@ -33,9 +33,9 @@ export const experience = [
     place: 'Scaler School of Technology, Bengaluru',
     when: 'Nov 2026 to now',
     points: [
-      'I coach 30 students in the Advanced DSA labs and guide each one to a correct, efficient solution of their own.',
-      'I meet students one-on-one, track their progress and give clear feedback on correctness, time complexity and code quality.',
-      'I explain the trade-offs between approaches, so they learn to choose a solution and defend it.',
+      'I help 30 students in the Advanced DSA labs when they get stuck on a problem.',
+      'I meet students one-on-one and give feedback on their code: is it correct, how fast is it, is it readable.',
+      'We compare different ways to solve the same problem and when each one makes sense.',
     ],
   },
   {
@@ -43,15 +43,15 @@ export const experience = [
     place: 'Scaler School of Technology, Bengaluru',
     when: 'Mar 2026 to Jun 2026',
     points: [
-      'Mentored 23 students in weekly one-on-one sessions, tracking each one and closing their individual gaps.',
-      'Led DSA and OOP practice sessions twice a week, with code review on correctness, complexity and quality.',
-      'Coached students to debug step by step and solve problems themselves instead of reading solutions.',
+      'Met 23 students in weekly one-on-one sessions and worked on the topics they found hard.',
+      'Ran DSA and OOP practice sessions twice a week and reviewed their code.',
+      'Helped them debug step by step instead of reading the solution.',
     ],
   },
 ]
 
 // The two big lines on the cover
-export const cover = ['Best at getting', 'sh*t done.']
+export const cover = ['I build backends', 'and AI tools.']
 
 // To add a photo to a tile: put the file in public/achievements and write its path in image,
 // e.g. '/achievements/deans-2025.jpg'
@@ -115,7 +115,7 @@ export const skillRows: SkillRow[] = [
       {
         key: 'HLD',
         name: 'High level design',
-        note: 'Consistent hashing, sharding and batched writes, tried out for real in my typeahead system.',
+        note: 'I tried consistent hashing, sharding and batched writes in my typeahead project.',
       },
       {
         key: 'OS',
@@ -135,13 +135,13 @@ export const skillRows: SkillRow[] = [
       { key: 'Next', name: 'Next.js', note: 'My previous portfolio, with its own admin panel.' },
       { key: 'TW', name: 'Tailwind CSS', note: 'Styling for most of my React frontends.' },
       { key: 'Sio', name: 'Socket.IO', note: 'Real-time chat between finder and owner in Lost-n-Found.' },
-      { key: 'REST', name: 'REST APIs', note: 'Designing and documenting the endpoints behind every backend here.' },
+      { key: 'REST', name: 'REST APIs', note: 'The endpoints behind the backends on this page.' },
       {
         key: 'Sock',
         name: 'Sockets',
-        note: 'I wrote an HTTP/1.1 server straight on TCP sockets twice, in Python and in C++.',
+        note: 'I wrote a small HTTP/1.1 server on TCP sockets, once in Python and once in C++.',
       },
-      { key: 'HTTP', name: 'HTTP', note: 'Keep-alive, streaming and request parsing, all implemented by hand.' },
+      { key: 'HTTP', name: 'HTTP', note: 'Keep-alive, streaming and request parsing, from my HTTP server.' },
       {
         key: 'Thrd',
         name: 'Multi-threading',
@@ -168,7 +168,7 @@ export const skillRows: SkillRow[] = [
       {
         key: 'RAG',
         name: 'Retrieval pipelines',
-        note: 'Hybrid dense and keyword retrieval, so Diablo answers from my real notes and code.',
+        note: 'Hybrid dense and keyword retrieval, used by Diablo to search my notes and code.',
       },
       { key: 'LC', name: 'LangChain', note: 'Multi-tool agents built during my AI engineering coursework.' },
       {
@@ -186,7 +186,7 @@ export const skillRows: SkillRow[] = [
         name: 'Apple MLX',
         note: 'A hand-written decode loop and prefix cache for running models on a Mac in Sasta Ollama.',
       },
-      { key: 'PW', name: 'Playwright', note: 'The hands of my browser agent.' },
+      { key: 'PW', name: 'Playwright', note: 'It does the clicking and typing for my browser agent.' },
     ],
   },
   {
@@ -197,7 +197,11 @@ export const skillRows: SkillRow[] = [
         name: 'Docker',
         note: 'Images for PlaceTrack, and Compose stacks for my LLM gateway and Diablo.',
       },
-      { key: 'K8s', name: 'Kubernetes', note: 'PlaceTrack runs on a cluster behind an Ingress, with health probes.' },
+      {
+        key: 'K8s',
+        name: 'Kubernetes',
+        note: 'I ran PlaceTrack on it for my DevOps course, with an Ingress and health probes.',
+      },
       { key: 'Helm', name: 'Helm', note: 'One chart that deploys the whole PlaceTrack app.' },
       { key: 'TF', name: 'Terraform', note: 'The AWS network and cluster for PlaceTrack, written as code.' },
       {
@@ -208,7 +212,7 @@ export const skillRows: SkillRow[] = [
       { key: 'AWS', name: 'AWS', note: 'VPC and EKS for my DevOps capstone.' },
       { key: 'Prom', name: 'Prometheus', note: 'Metrics from the PlaceTrack pods and from my LLM gateway.' },
       { key: 'Graf', name: 'Grafana', note: 'Dashboards on top of those metrics, including three for the gateway.' },
-      { key: 'Lnx', name: 'Linux', note: 'Where everything I build ends up running.' },
+      { key: 'Lnx', name: 'Linux', note: 'My projects run on it, and I use it for my DevOps course work.' },
       { key: 'Git', name: 'Git', note: 'Every project on this page is on GitHub.' },
     ],
   },
@@ -216,7 +220,7 @@ export const skillRows: SkillRow[] = [
 export const spaceKey: Skill = {
   key: 'Distributed systems',
   name: 'Distributed systems',
-  note: 'CAP, consistent hashing, sharding, replication and load balancing. The space bar, because everything else rests on it.',
+  note: 'CAP, consistent hashing, sharding, replication and load balancing. Still learning this one, mostly through small projects.',
 }
 
 // Pull requests whose repo or title matches this are counted but not listed one by one
@@ -276,12 +280,12 @@ export const projects: Project[] = [
   {
     id: 'diablo',
     title: 'Diablo',
-    line: 'An AI assistant that answers questions about me and books calls with me.',
+    line: 'A chat assistant that answers questions about my projects.',
     year: '2026',
     tags: ['FastAPI', 'Qdrant', 'Live tools'],
     detail:
-      'Ask it about my projects, code or ratings. Ratings and GitHub activity are fetched live, code answers come from an index of my repos and list the files used, and it books a call through Cal.com. Its model calls go through my LLM gateway.',
-    stats: ['Right tool on 26 of 26 test questions', 'Books calls through Cal.com'],
+      'You can ask it about my projects, code or coding profiles. It looks things up in my GitHub repos and lists the files it used. It can also book a call with me. The model calls go through my LLM Gateway.',
+    stats: ['Ratings and GitHub data fetched live', 'Books calls through Cal.com'],
     links: [
       { label: 'Talk to it', href: 'https://diablo-raghav.duckdns.org' },
       { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Diablo' },
@@ -292,12 +296,12 @@ export const projects: Project[] = [
   {
     id: 'llm-gateway',
     title: 'LLM Gateway',
-    line: 'One service that every model call in my projects goes through.',
+    line: 'A small service that sits between my projects and the AI models they call.',
     year: '2026',
     tags: ['Redis', 'PostgreSQL', 'Docker'],
     detail:
-      'It checks the key, applies rate limits and a daily token budget, picks a provider and streams the answer back. If a provider is down, it moves to the next one. I wrote it because my credit is small and shared, and nothing counted what each project spent.',
-    stats: ['400 requests a second on my laptop, all answered', '1,501 of 1,501 answered with a provider killed'],
+      'Two of my projects call AI models and share one small credit, so I wanted one place that counts what each of them uses. It checks the key, applies the limits and passes the request on. If one provider is down, it tries the next.',
+    stats: ['Rate limits and a daily budget', 'Switches provider when one is down'],
     links: [
       { label: 'Open the live dashboard', href: 'https://gateway-raghav.duckdns.org' },
       { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/llm-gateway' },
@@ -312,8 +316,8 @@ export const projects: Project[] = [
     year: '2026',
     tags: ['Apple MLX', 'FastAPI', 'React'],
     detail:
-      "I wrote the serving part on Apple's MLX: the decode loop, a cache for repeated system prompts, and continuous batching, so requests join and leave a running batch. With 8 users on my M2 it gives 157.6 tokens a second, against 30.0 with batching off. That off run was oddly low, so 3.7 times is the fairer gain, and long prompts are still slow.",
-    stats: ['157.6 tokens a second with 8 users', 'First token in 1.5 s with 8 users, 30 s without batching'],
+      "I wanted to understand how tools like Ollama serve many people at once, so I wrote a small one on Apple's MLX. The model code comes from the mlx-lm library, and I wrote the part that runs several requests together. Long prompts are still slow.",
+    stats: ['157 tokens a second with 8 users on an M2', 'New requests can join while others run'],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/sasta-ollama' }],
     viz: 'tokens',
     repo: 'sasta-ollama',
@@ -321,11 +325,11 @@ export const projects: Project[] = [
   {
     id: 'http-server',
     title: 'HTTP/1.1 server',
-    line: 'A web server built from raw sockets that handles many visitors at once.',
+    line: 'A small web server written with plain Python sockets.',
     year: '2026',
     tags: ['Python', 'Sockets', 'Thread pool'],
     detail:
-      'No framework and no libraries. Ten worker threads share the connections, and I wrote the protocol by hand: keep-alive, streaming big files in chunks, and blocking path tricks like ../ and bad Host headers.',
+      'I wrote it to learn what a web framework does for me. Ten worker threads share the connections, and it handles keep-alive, sending big files in chunks, and rejecting unsafe paths like ../',
     stats: ['10 worker threads', '18 checks run by 3 clients at once'],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Multithreaded-Http-Server' }],
     viz: 'server',
@@ -334,11 +338,11 @@ export const projects: Project[] = [
   {
     id: 'placetrack',
     title: 'PlaceTrack',
-    line: 'A job tracker shipped through a full automated test, scan and deploy pipeline.',
+    line: 'A simple job tracker I used to learn Docker, Kubernetes and CI/CD.',
     year: '2026',
     tags: ['Docker', 'Kubernetes', 'GitHub Actions'],
     detail:
-      'The app is simple. The work is around it: every push runs the tests, builds Docker images, scans them for security holes and publishes them, ready for Kubernetes. My first scan failed on both images, so I upgraded the old packages until both came back clean.',
+      'My DevOps course project. Every push runs the tests, builds the Docker images and scans them for known security problems. The first scan failed on both images, so I had to upgrade old packages until they passed.',
     stats: ['16 automated tests', '5 pipeline jobs'],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/placetrack-devops-capstone' }],
     viz: 'pipeline',
@@ -347,11 +351,11 @@ export const projects: Project[] = [
   {
     id: 'browser-agent',
     title: 'Browser agent',
-    line: 'An AI agent that looks at a web page and operates the browser itself.',
+    line: 'A program that looks at a web page and clicks through it with a vision model.',
     year: '2026',
     tags: ['Python', 'Playwright', 'Vision model'],
     detail:
-      'It takes a screenshot, a vision model picks one action such as a click or typing, and Playwright runs it. The hard part was stopping it from looping forever, so it has a 25-step cap, retries when the model fails, and a stop when it repeats itself.',
+      'It takes a screenshot, a vision model picks one action like a click or typing, and Playwright does it. It used to get stuck in loops, so I added a 25-step limit and made it stop when it repeats itself.',
     stats: ['25-step safety limit', '7 actions to choose from'],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT' }],
     viz: 'agent',
@@ -458,7 +462,7 @@ export const cp: CpSite[] = [
 
 export const bio = [
   'I study computer science at Scaler School of Technology in Bengaluru, and I am doing a BSc from BITS Pilani alongside it.',
-  'I like starting one layer lower than I need to. Before I used a web framework I wrote an HTTP server on raw sockets, and before I called a model API I wrote the decode loop myself. It is slower at first, but after that I know what breaks and why.',
+  'I mostly learn by building small versions of things I use, like a web server or a server for language models. They are not better than the real ones, but they help me understand how those work. I am still learning, and I like talking to people who know more than me.',
 ]
 
 export const facts = [

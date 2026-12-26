@@ -140,7 +140,8 @@ export function Hero({ ready, season, theme, changeTheme, changeMusic }: HeroPro
           <div className="hero-who">
             <b>{profile.fullName}</b>
             <p>
-              {profile.role} in {profile.city}, class of {classOf}. I build servers, agents and the systems under them.
+              {profile.role} in {profile.city}, class of {classOf}. I like building backend and AI projects and learning
+              how they work.
             </p>
           </div>
           <h1 aria-label={cover.join(' ')}>
@@ -218,7 +219,7 @@ export function Hero({ ready, season, theme, changeTheme, changeMusic }: HeroPro
               </div>
               <div className="side back">
                 <b>R</b>
-                <p>Hi. I am Raghavendra, and I like the layer under the layer.</p>
+                <p>Hi, I am Raghavendra. Thanks for stopping by.</p>
               </div>
             </div>
           </div>

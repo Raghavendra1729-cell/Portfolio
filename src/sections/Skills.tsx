@@ -90,7 +90,7 @@ export function Skills() {
   return (
     <section className="skills" id="skills" ref={ref}>
       <SectionHead title="Skills">
-        {HOW_TO} Each row is one kind of work, and every key is something I have built with.
+        {HOW_TO} Each row is one kind of work, and every key is something I have used in a project or a course.
       </SectionHead>
       {/* a jump to this section lands so that everything from here to the keyboard is on screen (lib/scroll.ts) */}
       <div className="skill-top" data-land="from">

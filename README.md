@@ -17,7 +17,7 @@ I wanted it to feel alive, so a few things move and make sound:
 
 - The big text on the cover stretches under the cursor.
 - Project cards stack as you scroll. Click one and it flips to show how the project works and its latest commits from GitHub.
-- The skills section is a keyboard. Every key is something I have built with. You can click a key or type on your own keyboard.
+- The skills section is a keyboard. Every key is something I have used in a project or a course. You can click a key or type on your own keyboard.
 - The site has four looks, one per season: snow in winter, sakura petals in spring, rain in the monsoon and falling leaves in autumn. Each visit opens in a random one, never the same twice in a row. Pick one in "Look and sound" and it stays. Music starts on the first click or key press, because browsers do not allow it earlier.
 - A small bottle floats in the corner. Open it to send me a message.
 

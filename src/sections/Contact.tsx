@@ -31,7 +31,8 @@ export function Contact() {
         </a>
         <div className="say-side">
           <p>
-            I am looking for backend, AI engineering, AI infrastructure and FDE roles. If you have one, write to me.
+            I am looking for backend, AI engineering, AI infrastructure and FDE roles. If you have one, or just want to
+            talk, write to me.
           </p>
           <div className="acts">
             <a className="btn solid" href={mailto}>

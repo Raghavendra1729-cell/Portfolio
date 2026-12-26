@@ -6,6 +6,7 @@
 //   GET  /api/repo/:name     a repo's details and latest commits, cached from GitHub.
 //                            Only for my repos (REPOS in config.mjs, plus the saved projects).
 //   GET  /api/github         public repo count and merged pull requests, cached from GitHub
+//   GET  /api/ratings        my ratings on the four coding sites, cached for an hour
 //   POST /api/messages       a visitor leaves a message
 //   GET  /api/messages       read the messages                        (admin)
 //   DELETE /api/messages/:id delete one message                       (admin)
@@ -19,7 +20,7 @@
 import { HttpError, send, setSecurityHeaders } from './http.mjs'
 import { serveFile } from './static.mjs'
 import {
-  adminOnly, checkAdmin, health, getContent, saveContent, getRepo, getGithubSummary,
+  adminOnly, checkAdmin, health, getContent, saveContent, getRepo, getGithubSummary, getRatings,
   postMessage, getMessages, removeMessage,
 } from './handlers.mjs'
 
@@ -33,6 +34,7 @@ const ROUTES = [
   ['GET', '/api/admin/check', checkAdmin],
   ['GET', '/api/repo/:name', getRepo],
   ['GET', '/api/github', getGithubSummary],
+  ['GET', '/api/ratings', getRatings],
   ['GET', '/api/messages', adminOnly(getMessages)],
   ['POST', '/api/messages', postMessage],
   ['DELETE', '/api/messages/:id', adminOnly(removeMessage)],

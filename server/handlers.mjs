@@ -8,6 +8,7 @@ import { adminRefusal, adminEnabled } from './auth.mjs'
 import { load, update } from './store.mjs'
 import { InvalidContent, checkSections, goodSections, applyChanges } from './content.mjs'
 import { repoInfo, githubSummary } from './github.mjs'
+import { allRatings } from './ratings.mjs'
 import {
   readMessage, takeTry, takeSave, saveMessage, listMessages, deleteMessage, emailMessage,
 } from './messages.mjs'
@@ -15,8 +16,8 @@ import {
 const CONTENT_FILE = 'content.json'
 const MESSAGE_BODY_LIMIT = 10_000
 const REPO_NAME = /^[A-Za-z0-9._-]{1,100}$/
-// browsers may keep a GitHub answer for ten minutes
-const GITHUB_CACHING = { 'Cache-Control': 'public, max-age=600' }
+// browsers may keep an answer from GitHub or the coding sites for ten minutes
+const OUTSIDE_CACHING = { 'Cache-Control': 'public, max-age=600' }
 
 /* ---------- admin ---------- */
 
@@ -85,7 +86,7 @@ export async function getRepo(req, res, name) {
   if (!REPO_NAME.test(name) || name === '.' || name === '..') return send(res, 400, { error: 'Bad repo name' })
   if (!(await isKnownRepo(name))) return send(res, 404, { error: 'That repo is not on this site' })
   try {
-    return send(res, 200, await repoInfo(name), GITHUB_CACHING)
+    return send(res, 200, await repoInfo(name), OUTSIDE_CACHING)
   } catch (err) {
     if (err.notFound) return send(res, 404, { error: 'GitHub has no repo with that name' })
     return send(res, 502, { error: 'GitHub did not answer' })
@@ -94,10 +95,18 @@ export async function getRepo(req, res, name) {
 
 export async function getGithubSummary(req, res) {
   try {
-    return send(res, 200, await githubSummary(), GITHUB_CACHING)
+    return send(res, 200, await githubSummary(), OUTSIDE_CACHING)
   } catch {
     return send(res, 502, { error: 'GitHub did not answer' })
   }
+}
+
+/* ---------- ratings ---------- */
+
+export async function getRatings(req, res) {
+  const sites = await allRatings()
+  // an empty list must not sit in the browser's cache
+  return send(res, 200, sites, sites.length ? OUTSIDE_CACHING : {})
 }
 
 /* ---------- messages ---------- */

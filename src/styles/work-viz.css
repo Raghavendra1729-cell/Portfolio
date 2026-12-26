@@ -336,3 +336,122 @@
     opacity: 0;
   }
 }
+
+/* ---------- gateway ---------- */
+/* requests go into the gateway and out to provider 1, until it goes dark and they go to provider 2 */
+.viz.gateway b,
+.viz.gateway span {
+  position: absolute;
+  translate: -50% -50%;
+  z-index: 1;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 1.2vw, 1.15rem);
+  text-align: center;
+  white-space: nowrap;
+}
+.viz.gateway b {
+  left: 45%;
+  top: 50%;
+  background: var(--cf);
+  color: var(--cb);
+  padding: 9% 4%;
+}
+.viz.gateway span {
+  left: 80%;
+  top: 27%;
+  border: 2.5px solid var(--cf);
+  padding: 4% 3%;
+}
+.viz.gateway span.two {
+  top: 73%;
+}
+.viz.gateway span.one {
+  animation: provider-down 8s steps(1) infinite;
+}
+.viz.gateway .route {
+  position: absolute;
+  inset: 0;
+}
+.viz.gateway .route.one {
+  animation: first-route 8s steps(1) infinite;
+}
+.viz.gateway .route.two {
+  animation: second-route 8s steps(1) infinite;
+}
+/* --at is where a request sits on its way, from 0 to 1. It is also the still picture. */
+.viz.gateway i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px;
+  border-radius: 50%;
+  background: var(--cf);
+  left: calc(var(--from-x) + var(--at) * (var(--to-x) - var(--from-x)));
+  top: calc(var(--from-y) + var(--at) * (var(--to-y) - var(--from-y)));
+  animation: request 1.5s linear infinite;
+  animation-delay: calc(var(--at) * -1.5s);
+}
+.viz.gateway .in {
+  --from-x: 6%;
+  --from-y: 50%;
+  --to-x: 45%;
+  --to-y: 50%;
+}
+.viz.gateway .route.one,
+.viz.gateway .route.two {
+  --from-x: 45%;
+  --from-y: 50%;
+  /* stops at the left edge of the provider's box, so a request never covers its name */
+  --to-x: 68%;
+  --to-y: 27%;
+}
+.viz.gateway .route.two {
+  --to-y: 73%;
+}
+@keyframes request {
+  from {
+    left: var(--from-x);
+    top: var(--from-y);
+  }
+  to {
+    left: var(--to-x);
+    top: var(--to-y);
+  }
+}
+@keyframes provider-down {
+  0% {
+    opacity: 1;
+    border-style: solid;
+  }
+  50% {
+    opacity: 0.25;
+    border-style: dashed;
+  }
+}
+@keyframes first-route {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes second-route {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* the still picture: provider 1 is down and the requests go to provider 2 */
+@media (prefers-reduced-motion: reduce) {
+  .viz.gateway span.one {
+    opacity: 0.25;
+    border-style: dashed;
+  }
+  .viz.gateway .route.one {
+    opacity: 0;
+  }
+}

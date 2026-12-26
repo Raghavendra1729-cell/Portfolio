@@ -56,9 +56,11 @@ const fadeAway = (p: HTMLAudioElement, secs: number) => {
   fade(p, 0, secs, () => drop(p))
 }
 
-function playFile(id: string, fadeIn: number) {
+// Resolves to false when the browser refused to play because nobody has tapped the page yet.
+// Any other failure goes to handlers.failed.
+function playFile(id: string, fadeIn: number): Promise<boolean> {
   const file = songById(id)?.file
-  if (!file) return
+  if (!file) return Promise.resolve(true)
   const p = new Audio(file)
   player = p
   p.volume = fadeIn ? 0 : volumeOf(id)
@@ -70,7 +72,7 @@ function playFile(id: string, fadeIn: number) {
     const next = handlers.follow(id)
     if (!isRecorded(next)) return
     fadeAway(p, XFADE)
-    playFile(next, XFADE)
+    playOrFail(next, XFADE)
     handlers.movedOn(next)
   }
   // a recorded song that cannot play (missing file, blocked by the browser) turns the music state off
@@ -82,13 +84,39 @@ function playFile(id: string, fadeIn: number) {
   })
   p.addEventListener('ended', handOver)
   p.addEventListener('error', failed)
-  p.play().catch((e: Error) => {
-    if (e?.name !== 'AbortError') failed()
-  })
+  const started = p.play().then(
+    () => true,
+    (e: Error) => {
+      if (e?.name === 'NotAllowedError') return false
+      if (e?.name !== 'AbortError') failed()
+      return true
+    },
+  )
   if (fadeIn) fade(p, volumeOf(id), fadeIn)
+  return started
 }
 
-export const playRecorded = (id: string) => playFile(id, FADE_IN)
+// for plays that follow a tap, where a refusal is a failure like any other
+function playOrFail(id: string, fadeIn: number) {
+  const playing = playFile(id, fadeIn)
+  const p = player
+  playing.then((allowed) => {
+    if (!allowed && player === p) handlers.failed()
+  })
+}
+
+export const playRecorded = (id: string) => playOrFail(id, FADE_IN)
+// the first start of a visit: the caller hears whether the browser allowed it
+export const tryRecorded = (id: string, fadeIn: number) => playFile(id, fadeIn)
+
+// for a hidden tab: everything stops where it is, and the current song can carry on later
+export function pauseRecorded() {
+  fading.forEach(drop)
+  player?.pause()
+}
+export function resumeRecorded() {
+  player?.play().catch(() => {})
+}
 
 // a recorded song that is playing fades out quickly instead of being cut, so there is no click
 export function fadeOutRecorded() {

@@ -1,44 +1,60 @@
 /* ---------- at a glance ---------- */
+/* two solid tiles side by side, each in one of the card colour pairs */
 .headline {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   padding: clamp(30px, 5vw, 70px) var(--pad) clamp(50px, 7vw, 100px);
-  gap: 12px;
+  gap: clamp(10px, 1.4vw, 20px);
 }
-/* number on top, label right under it, so every tile's number sits on the same line
-   and every label starts at the same height, however many lines it takes */
 .headline button {
-  text-align: left;
+  flex: 1 1 0;
+  min-width: 0;
   display: grid;
-  gap: 14px;
+  gap: clamp(14px, 1.6vw, 24px);
   align-content: start;
-  padding: 22px 22px 24px;
-  border-radius: 26px;
-  border: 1.5px solid currentColor;
-  transition:
-    background 0.35s var(--ease),
-    color 0.35s,
-    transform 0.35s var(--ease);
+  justify-items: start;
+  text-align: left;
+  padding: clamp(24px, 3.2vw, 48px);
+  border-radius: 30px;
+  background: var(--c0-bg);
+  color: var(--c0-fg);
+  /* A thick edge like the project cards, in the other tile's colour. An edge in the tile's own text
+     colour is the page colour on one of the two, and then that tile looks smaller. */
+  border: clamp(3px, 0.4vw, 6px) solid var(--c1-bg);
 }
-.headline button:hover {
-  background: var(--fg);
-  color: var(--bg);
-  transform: translateY(-6px);
+.headline button:nth-child(2) {
+  background: var(--c1-bg);
+  color: var(--c1-fg);
+  border-color: var(--c0-bg);
+}
+/* the tile under the pointer takes more of the row and the other one gives way */
+.headline button:hover,
+.headline button:focus-visible {
+  flex-grow: 1.28;
 }
 .headline b {
-  font-size: clamp(3.4rem, 8.6vw, 9rem);
-  font-weight: 800;
+  font-size: clamp(6rem, 15vw, 16rem);
+  font-weight: 850;
   font-stretch: 66%;
-  line-height: 0.84;
+  line-height: 0.8;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .headline span {
-  font-size: 1.05rem;
-  font-weight: 550;
-  line-height: 1.25;
-  max-width: 24ch;
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 .headline b span {
   font: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline button {
+    transition: flex-grow 0.45s var(--ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline button:hover,
+  .headline button:focus-visible {
+    flex-grow: 1;
+  }
 }

@@ -23,8 +23,8 @@ const brightness = (hex: string) => {
   const blue = parseInt(hex.slice(5, 7), 16)
   return red * 0.3 + green * 0.59 + blue * 0.11
 }
-const LIGHT_FROM = 150
-export const isLight = (theme: Theme) => brightness(theme.bg) > LIGHT_FROM
+// A light theme has dark text on a brighter page. Autumn's orange counts, although it is not pale.
+export const isLight = (theme: Theme) => brightness(theme.bg) > brightness(theme.fg)
 
 // Puts the theme's colours on <html> as CSS variables. All the styles read their colours from these.
 export function applyTheme(theme: Theme) {

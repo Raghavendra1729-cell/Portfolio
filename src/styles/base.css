@@ -1,11 +1,12 @@
+/* plain dark until applyTheme puts the look's own colours on the page */
 :root {
-  --bg: #f1eee7;
-  --fg: #121212;
-  --bg2: #121212;
-  --fg2: #f1eee7;
-  --accent: #ff3d1a;
-  --on-accent: #121212;
-  --tint: #f1eee7;
+  --bg: #111;
+  --fg: #fff;
+  --bg2: #fff;
+  --fg2: #111;
+  --accent: #fff;
+  --on-accent: #111;
+  --tint: #fff;
   --pad: clamp(16px, 4vw, 64px);
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
 }

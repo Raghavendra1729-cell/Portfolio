@@ -1,13 +1,12 @@
 import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
-import { lookInfo, LOOKS, type Look, type LookChoice, type Season } from '../data'
+import { isLook, lookInfo, LOOKS, type Look, type LookChoice } from '../data'
 import { useEscape } from '../hooks/useEscape'
 import { songGroups, type SongGroup } from '../lib/songs'
 import { PACKS, songById, songName } from '../sound'
 
-// today is the calendar's season, look is the one on screen
+// look is the one on screen
 export type LabLook = {
   choice: LookChoice
-  today: Season
   look: Look
   pack: string
   song: string
@@ -58,8 +57,8 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
   }, [open, opener])
   if (!open) return null
 
-  // the page may have moved on to another look by itself at its end, and then it is not following the calendar
-  const automatic = look.choice === 'auto' && look.look === look.today
+  // on until the visitor picks a look
+  const surprise = !isLook(look.choice)
   const nothingFalling = look.choice === 'none'
   const nameOf = (id: Look) => lookInfo(id).name.toLowerCase()
   return (
@@ -70,20 +69,20 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
         <button onClick={() => close(true)}>Close</button>
       </div>
       <p className="lab-note">
-        The site opens in Paper. Turn Automatic on and it follows the season instead: by the calendar it is{' '}
-        {nameOf(look.today)} now. Pick another look, song or click sound and it is saved in this browser.
+        Every visit opens in one of the four seasons, picked at random. Pick a look and it stays instead. Your look,
+        song and click sound are saved in this browser.
       </p>
 
       <h3>Look</h3>
-      {/* Automatic is a switch on its own row. The look on screen is a solid chip with "Now" on it,
+      {/* "Surprise me" is a switch on its own row. The look on screen is a solid chip with "Now" on it,
           and every chip names the look's own song. Words only, no colour swatches. */}
       <button
-        className={`lab-auto ${automatic ? 'on' : ''}`}
-        aria-pressed={automatic}
-        onClick={(e) => actions.chooseLook(automatic ? look.today : 'auto', e.currentTarget)}
+        className={`lab-auto ${surprise ? 'on' : ''}`}
+        aria-pressed={surprise}
+        onClick={(e) => actions.chooseLook(surprise ? look.look : 'random', e.currentTarget)}
       >
-        <span>Automatic</span>
-        <em>{automatic ? 'On' : 'Off'}</em>
+        <span>Surprise me</span>
+        <em>{surprise ? 'On' : 'Off'}</em>
         <i aria-hidden="true" />
       </button>
       <div className="lab-seasons">
@@ -98,7 +97,7 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
         ))}
       </div>
       <div className="chips">
-        <button {...chosen(nothingFalling)} onClick={() => actions.chooseLook(nothingFalling ? 'auto' : 'none')}>
+        <button {...chosen(nothingFalling)} onClick={() => actions.chooseLook(nothingFalling ? 'random' : 'none')}>
           Nothing falling
         </button>
       </div>

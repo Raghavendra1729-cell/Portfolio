@@ -5,7 +5,7 @@ export type Skill = { key: string; name: string; note: string }
 export type SkillRow = { group: string; keys: Skill[] }
 
 export type ProjectLink = { label: string; href: string }
-export type VizKind = 'server' | 'voice' | 'agent' | 'tokens' | 'pipeline' | 'search'
+export type VizKind = 'server' | 'voice' | 'agent' | 'tokens' | 'pipeline' | 'search' | 'gateway'
 export type Project = {
   id: string
   title: string
@@ -19,14 +19,26 @@ export type Project = {
   viz: VizKind
 }
 
+// one coding site. solved and top (the top percentage) are 0 when the site does not give them.
+export type CpSite = {
+  site: string
+  href: string // the profile link, or '' for a row that is not clickable
+  title: string
+  rating: number
+  max: number
+  solved: number
+  top: number
+  history: number[] // the rating after each contest, oldest first
+}
+
 export type PullRequest = { title: string; repo: string; date: string; url: string }
 export type GitHubData = { repos: number; prs: PullRequest[] }
 
 export type Season = 'winter' | 'spring' | 'monsoon' | 'autumn'
-// a look is a season, or one of the two looks that are not seasons
-export type Look = Season | 'midnight' | 'paper'
-// 'auto' follows the calendar, 'none' is "Nothing falling" (the calendar's season without its particles)
-export type LookChoice = Look | 'auto' | 'none'
+// every look is a season
+export type Look = Season
+// 'random' draws a look on every visit, 'none' is "Nothing falling" (a random look without its particles)
+export type LookChoice = Look | 'random' | 'none'
 // what falls over the cover: a season, or 'none' for "Nothing falling"
 export type Falling = Season | 'none'
 // fx is the one word the picker shows under the name

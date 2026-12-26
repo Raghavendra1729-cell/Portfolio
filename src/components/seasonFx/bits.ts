@@ -1,10 +1,12 @@
 // The bits that fall on their own: snowflakes, petals, raindrops and leaves.
 import type { Season } from '../../data'
 import { between, pick } from '../../lib/random'
+import { DESIGN_COUNT, LAYERS, depthOf } from './flakes'
 import { TURN, type Stage } from './stage'
 
 // r: size. v: falling speed in px a second. sway and spin are angles, vs is how fast it spins.
 // land: where a raindrop hits the ground (Infinity for one that falls off the bottom).
+// depth and shape: how far away a snowflake is and which crystal it is. 0 for everything else.
 // park: a bit that waits off screen until a storm wakes it. Parked ones are not drawn.
 export type Bit = {
   x: number
@@ -16,6 +18,8 @@ export type Bit = {
   vs: number
   c: string
   land: number
+  depth: number
+  shape: number
   park: boolean
 }
 
@@ -23,13 +27,15 @@ export type Bit = {
 type Fall = { count: number; size: [number, number]; speed: [number, number]; swing: number }
 const LEAFY: Fall = { count: 24, size: [6, 8], speed: [45, 70], swing: 42 }
 export const FALL: Record<Season, Fall> = {
-  winter: { count: 60, size: [1.2, 3], speed: [30, 60], swing: 18 },
+  // winter's size and speed depend on the depth of the flake, see LAYERS in flakes.ts
+  winter: { count: 84, size: [4, 22], speed: [18, 32], swing: 18 },
   spring: LEAFY,
   monsoon: { count: 80, size: [6, 8], speed: [900, 500], swing: 0 },
   autumn: LEAFY,
 }
 
-const STARTS_ABOVE = -20
+const STARTS_ABOVE = -30
+const FLAKE_SPIN = 0.35 // snowflakes turn slowly
 // about a third of the raindrops land on the ground near the bottom and leave a ring there
 const RAIN_LANDS = { chance: 0.35, from: 0.86, spread: 0.13 }
 const RAIN_SLANT = 0.18 // rain falls a little to the left
@@ -37,18 +43,24 @@ const RAIN_STARTS_RIGHT = 200 // so new drops also start right of the cover and 
 const SWAY_SPEED = 1.3
 const OFF_SCREEN = { below: 30, left: 40, right: 80 }
 
-// the first bits start anywhere on the cover, later ones come in from the top
-export function makeBit(kind: Season, stage: Stage, colours: string[], fromTop: boolean): Bit {
+// the first bits start anywhere on the cover, later ones come in from the top.
+// place is where the bit is in the list, from 0 to 1.
+export function makeBit(kind: Season, stage: Stage, colours: string[], fromTop: boolean, place: number): Bit {
   const { width: W, height: H } = stage
   const rain = kind === 'monsoon'
+  const snow = kind === 'winter'
+  const depth = snow ? depthOf(place) : 0
+  const { size, speed } = snow ? LAYERS[depth] : FALL[kind]
   return {
     x: Math.random() * (fromTop && rain ? W + RAIN_STARTS_RIGHT : W),
     y: fromTop ? STARTS_ABOVE : Math.random() * H,
-    r: between(FALL[kind].size),
-    v: between(FALL[kind].speed),
+    r: between(size),
+    v: between(speed),
+    depth,
+    shape: snow ? Math.floor(Math.random() * DESIGN_COUNT) : 0,
     sway: Math.random() * TURN,
     spin: Math.random() * TURN,
-    vs: (Math.random() - 0.5) * 3,
+    vs: (Math.random() - 0.5) * 3 * (snow ? FLAKE_SPIN : 1),
     c: pick(colours),
     land:
       rain && Math.random() < RAIN_LANDS.chance ? H * (RAIN_LANDS.from + Math.random() * RAIN_LANDS.spread) : Infinity,

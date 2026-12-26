@@ -11,6 +11,7 @@ import { InvalidContent, SECTIONS, checkSections, goodSections, applyChanges } f
 import { clientIp, pickEncoding } from '../http.mjs'
 import { cut, readMessage, secondsUntilFree, withIds } from '../messages.mjs'
 import { findRoute } from '../router.mjs'
+import { readCodechef } from '../ratings.mjs'
 import { locate, cacheControl, parseRange } from '../static.mjs'
 
 /* ---------- config ---------- */
@@ -18,6 +19,17 @@ test('the settings cannot be changed after the start', () => {
   assert.ok(Object.isFrozen(config))
   assert.ok(Object.isFrozen(config.repos))
   assert.throws(() => { config.adminToken = 'other' }, TypeError)
+})
+
+/* ---------- ratings ---------- */
+test('readCodechef reads the history off the page and refuses nonsense', () => {
+  const page = 'Highest Rating 1661 var all_rating = [{"rating":"1500"},{"rating":"1605"}];'
+  assert.deepEqual(readCodechef(page), {
+    site: 'CodeChef', rating: 1605, history: [1500, 1605], max: 1661, title: '3 star',
+  })
+  for (const bad of ['', 'var all_rating = [];', 'var all_rating = [{"rating":"0"}];']) {
+    assert.throws(() => readCodechef(bad), bad)
+  }
 })
 
 /* ---------- content ---------- */

@@ -1,22 +1,32 @@
 /* ---------- numbers ---------- */
+/* the heading and all four rows are meant to fit on one laptop screen */
 .numbers {
   background: var(--bg2);
   color: var(--fg2);
-  padding: clamp(90px, 12vw, 180px) 0;
+  padding: clamp(80px, 11vh, 110px) 0 clamp(24px, 4vh, 60px);
   border-radius: 40px 40px 0 0;
 }
-.stand {
+.numbers .sec-head {
+  margin-bottom: clamp(12px, 2.4vh, 30px);
+}
+.numbers .flip-text {
+  font-size: clamp(2.75rem, min(6vw, 10vh), 5.6rem);
+}
+.numbers .stand {
   position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  align-items: baseline;
-  padding: clamp(14px, 1.8vw, 28px) var(--pad);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.6fr);
+  grid-template-areas: 'who n line';
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 48px);
+  /* the message button floats over the bottom right corner, so rows keep clear of it */
+  padding: clamp(10px, 1.6vh, 22px) max(var(--pad), 96px) clamp(10px, 1.6vh, 22px) var(--pad);
   transition:
     background 0.35s var(--ease),
     color 0.35s,
     padding 0.4s var(--ease);
 }
-.stand::before {
+.numbers .stand::before {
   content: '';
   position: absolute;
   left: var(--pad);
@@ -26,18 +36,35 @@
   background: currentColor;
   opacity: 0.2;
 }
-a.stand:hover {
+.numbers a.stand:hover {
   background: var(--accent);
   color: var(--on-accent);
   padding-left: calc(var(--pad) + 22px);
 }
-.stand b {
-  font-size: clamp(1.4rem, 2.8vw, 2.8rem);
+.numbers .stand .who {
+  grid-area: who;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.numbers .stand b {
+  font-size: clamp(1.4rem, 2.6vw, 2.5rem);
   font-weight: 650;
   font-stretch: 88%;
+  line-height: 1.05;
 }
-.stand .n {
-  font-size: clamp(3rem, 8vw, 8.4rem);
+.numbers .stand em {
+  font-style: normal;
+  font-size: 1.05rem;
+}
+.numbers .stand u {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+.numbers .stand .n {
+  grid-area: n;
+  font-size: clamp(3rem, min(6.5vw, 11vh), 6.4rem);
   font-weight: 800;
   font-stretch: 66%;
   line-height: 0.9;
@@ -45,15 +72,54 @@ a.stand:hover {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.stand em {
-  font-style: normal;
-  text-align: right;
-  font-size: 1.05rem;
-  display: grid;
-  gap: 2px;
-  justify-items: end;
+.history {
+  grid-area: line;
+  position: relative;
+  height: clamp(48px, 9vh, 92px);
+  margin-right: 8px;
 }
-.stand u {
-  font-weight: 700;
-  text-underline-offset: 5px;
+.history svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.history polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* the line keeps its thickness however far the drawing is stretched */
+  vector-effect: non-scaling-stroke;
+}
+.history i {
+  position: absolute;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid currentColor;
+  translate: 50% -50%;
+}
+a.stand:hover .history i {
+  background: var(--on-accent);
+}
+@media (max-width: 760px) {
+  .numbers .stand {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'who n'
+      'line line';
+    row-gap: 14px;
+    /* 58px keeps the number and the line's dot out from under the message button */
+    padding-right: 58px;
+  }
+  .numbers a.stand:hover {
+    padding-left: var(--pad);
+  }
+  .history {
+    height: 48px;
+  }
 }

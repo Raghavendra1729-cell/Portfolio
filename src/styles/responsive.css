@@ -44,6 +44,22 @@
     display: none;
   }
 
+  /* the ending in one column: "Say", the tiles right under it, then the rest */
+  .say-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .say-word {
+    font-size: 40vw;
+  }
+  .say-side {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .board {
+    height: clamp(110px, 22svh, 260px);
+  }
+
   .tiles {
     grid-template-columns: 1fr;
   }
@@ -57,8 +73,12 @@
     opacity: 0.8;
     font-weight: 700;
   }
+  /* the two number tiles stack, so each number can be as wide as the phone allows */
   .headline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: column;
+  }
+  .headline button {
+    flex: none;
   }
   .pr {
     grid-template-columns: 1fr auto;
@@ -239,9 +259,16 @@
   .player .now {
     order: 1;
   }
-  /* the contact links wrap before they reach the strip (54px, less the 16px page padding, plus a little air) */
-  .links {
-    padding-right: calc(var(--pad) + 44px);
+  /* the contact actions stop before the strip (54px, less the 16px page padding, plus a little air) */
+  .say-side {
+    padding-right: 44px;
+  }
+  .say-side .acts {
+    display: grid;
+    justify-self: stretch;
+  }
+  .say-side .btn {
+    justify-content: center;
   }
 }
 @container (max-height: 200px) {
@@ -379,9 +406,6 @@
   .eq {
     padding: 0 12px;
   }
-  .headline button {
-    padding: 18px 16px 20px;
-  }
 }
 /* the narrowest phones (320 to 359 wide): at the sizes above the pill is 344px wide and the sound
    button hangs off the screen. Smaller type and tighter spacing bring it to about 300px.
@@ -405,7 +429,7 @@
     height: 40px;
     padding: 0 10px;
   }
-  /* "Achievements" is one long word. In the wide looks (winter, midnight) it ran past the right edge. */
+  /* "Achievements" is one long word. In a wide look it ran past the right edge. */
   .flip-text {
     font-size: 2.75rem;
   }

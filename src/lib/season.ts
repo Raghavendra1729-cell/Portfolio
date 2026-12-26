@@ -1,5 +1,17 @@
-// How each look moves. App puts the look on <html data-season="...">, and the pieces that
+// This visit's random look, and how each look moves. App puts the look on <html data-season="...">, and the pieces that
 // animate with GSAP look it up here when they run. The look of the type is in styles/seasons.css.
+import { drawLook, type Look } from '../data'
+import { saved } from './storage'
+
+// The random look for this visit, never the one that was on screen last time (pf2-look, kept by
+// useSettings). Drawn once per page load, outside React, so Strict Mode cannot draw twice.
+export const visitLook: Look = (() => {
+  try {
+    return drawLook(saved('look'))
+  } catch {
+    return drawLook()
+  }
+})()
 
 type Feel = {
   flip: { ease: string; duration: number; squash?: boolean } // project cards and the cover photo
@@ -31,18 +43,6 @@ const FEEL: Record<string, Feel> = {
     flip: { ease: 'back.out(0.9)', duration: 1.25 },
     head: { ease: 'power2.out', duration: 1.3, stagger: 0.05 },
     ribbon: 0.85,
-  },
-  // slow and even, nothing bounces, the ribbons barely move
-  midnight: {
-    flip: { ease: 'power2.inOut', duration: 1.05 },
-    head: { ease: 'power3.out', duration: 1.1, stagger: 0.045 },
-    ribbon: 0.5,
-  },
-  // plain and unhurried, like turning a page
-  paper: {
-    flip: { ease: 'power1.inOut', duration: 0.8 },
-    head: { ease: 'power2.out', duration: 0.9, stagger: 0.03 },
-    ribbon: 0.75,
   },
 }
 const PLAIN: Feel = {

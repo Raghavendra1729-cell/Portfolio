@@ -73,6 +73,11 @@ const goodProject = {
   id: 'p1', title: 'P', line: 'One line', year: '2026', tags: ['a'], detail: 'Details', stats: ['s1', 's2'],
   links: [{ label: 'Code', href: 'https://github.com/x/y' }], repo: 'y', viz: 'server',
 }
+// a coding site row that passes every check
+const goodStanding = {
+  site: 'Codeforces', href: 'https://example.com/me', title: 'Pupil', rating: 1200, max: 1300,
+  solved: 0, top: 0, history: [800, 1200],
+}
 const post = (base, body, headers = {}) => fetch(base + '/api/messages', { method: 'POST', headers: { ...json, ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) })
 const put = (base, body, headers = auth) => fetch(base + '/api/content', { method: 'PUT', headers: { ...json, ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) })
 
@@ -90,7 +95,8 @@ before(async () => {
   await writeFile(path.join(dist, 'robots.txt'), await readFile(path.join(serverDir, '..', 'public', 'robots.txt')))
   await writeFile(path.join(tmp, 'secret.txt'), SECRET)
 
-  // a fake GitHub that knows one user ("someone") with one repo ("good")
+  // a fake GitHub that knows one user ("someone") with one repo ("good"). It also plays the
+  // coding sites: CodeChef sends a nonsense rating and AtCoder is not there at all.
   fake = createServer((req, res) => {
     if (req.url === '/emails') {
       const parts = []
@@ -104,6 +110,16 @@ before(async () => {
       '/repos/someone/good': { name: 'good', html_url: 'https://example.com/good', language: 'C++', stargazers_count: 3, pushed_at: '2026-01-01T00:00:00Z' },
       '/repos/someone/good/commits?per_page=15': [{ commit: { message: 'first line\nsecond line', author: { date: '2026-01-01T00:00:00Z' } }, html_url: 'https://example.com/c1' }],
       '/users/someone': { public_repos: 7 },
+      '/api/user.info?handles=Raghav1729420': { result: [{ rating: 1200, maxRating: 1300, rank: 'pupil' }] },
+      '/api/user.rating?handle=Raghav1729420': { result: [{ newRating: 800 }, { newRating: 1200 }] },
+      '/graphql': {
+        data: {
+          matchedUser: { submitStatsGlobal: { acSubmissionNum: [{ difficulty: 'All', count: 12 }] } },
+          userContestRanking: { rating: 1600.6, topPercentage: 20.5, badge: null },
+          userContestRankingHistory: [{ attended: false, rating: 1500 }, { attended: true, rating: 1600.6 }],
+        },
+      },
+      '/users/raghav1729420': { page: 'var all_rating = [{"rating":"99999"}];' },
     }
     const body = answers[req.url] || (req.url.startsWith('/search/issues') ? { items: [{ title: 'Fix a bug', repository_url: 'https://api.github.com/repos/org/tool', closed_at: '2026-02-03T10:00:00Z', html_url: 'https://example.com/pr1' }] } : null)
     res.writeHead(body ? 200 : 404, json)
@@ -112,7 +128,10 @@ before(async () => {
   await new Promise((r) => fake.listen(0, '127.0.0.1', r))
   fakeUrl = `http://127.0.0.1:${fake.address().port}`
 
-  const shared = { DIST_DIR: dist, GITHUB_API: fakeUrl, GITHUB_USER: 'someone' }
+  const shared = {
+    DIST_DIR: dist, GITHUB_API: fakeUrl, GITHUB_USER: 'someone',
+    CODEFORCES_API: fakeUrl, LEETCODE_API: fakeUrl, ATCODER_API: fakeUrl, CODECHEF_URL: fakeUrl,
+  }
   A = await start({ ...shared, DATA_DIR: path.join(tmp, 'data-a'), ADMIN_TOKEN: TOKEN, TRUST_PROXY: '1', REPOS: 'good, gone,broken' })
   B = await start({ ...shared, DATA_DIR: path.join(tmp, 'data-b') })
   C = await start({ ...shared, DATA_DIR: path.join(tmp, 'data-c'), REQUEST_TIMEOUT_MS: '1000' })
@@ -462,6 +481,18 @@ test('GET /api/github gives the repo count and merged pull requests', async () =
   assert.deepEqual(await r.json(), { repos: 7, prs: [{ title: 'Fix a bug', repo: 'org/tool', date: '2026-02-03', url: 'https://example.com/pr1' }] })
 })
 
+test('GET /api/ratings gives the sites that work, leaves out the rest and caches the answer', async () => {
+  const r = await fetch(A.url + '/api/ratings')
+  assert.equal(r.status, 200)
+  assert.deepEqual(await r.json(), [
+    { site: 'LeetCode', rating: 1601, history: [1601], title: '', solved: 12, top: 20.5, max: 1601 },
+    { site: 'Codeforces', rating: 1200, history: [800, 1200], max: 1300, title: 'Pupil' },
+  ])
+  const before = githubHits.length
+  assert.equal((await fetch(A.url + '/api/ratings')).status, 200)
+  assert.equal(githubHits.length, before)
+})
+
 /* ---------- other ---------- */
 test('an unknown /api route is a JSON 404', async () => {
   for (const [p, method] of [['/api/nope', 'GET'], ['/api/nope', 'POST'], ['/api', 'GET']]) {
@@ -556,7 +587,7 @@ test('PUT /api/content rejects bad shapes and names the section and the field', 
     [{ projects: 'hello' }, /^projects must be a list$/],
     [{ projects: [{ ...goodProject, links: undefined }] }, /^projects\[0\]\.links is missing$/],
     [{ projects: [goodProject, { ...goodProject, links: [{ label: 'x' }] }] }, /^projects\[1\]\.links\[0\]\.href is missing$/],
-    [{ projects: [{ ...goodProject, viz: 'rocket' }] }, /^projects\[0\]\.viz must be one of: server, voice, agent, tokens, pipeline, search$/],
+    [{ projects: [{ ...goodProject, viz: 'rocket' }] }, /^projects\[0\]\.viz must be one of: server, voice, agent, tokens, pipeline, search, gateway$/],
     [{ projects: [{ ...goodProject, tags: 'a, b' }] }, /^projects\[0\]\.tags must be a list$/],
     [{ projects: [{ ...goodProject, links: [{ label: 'x', href: 'javascript:alert(1)' }] }] }, /^projects\[0\]\.links\[0\]\.href must be a link/],
     [{ projects: [null] }, /^projects\[0\] must be an object$/],
@@ -581,7 +612,9 @@ test('PUT /api/content rejects bad shapes and names the section and the field', 
     [{ skillRows: [{ group: 'g', keys: [{ key: 'k', name: 'n' }] }] }, /^skillRows\[0\]\.keys\[0\]\.note is missing$/],
     [{ spaceKey: [] }, /^spaceKey must be an object$/],
     [{ moreProjects: [{ title: 't', line: 'l', stack: 's', href: ' javascript:alert(1)' }] }, /^moreProjects\[0\]\.href must be a link/],
-    [{ cp: [{ site: 's', big: 'b', note: 'n', href: 'JaVaScRiPt:alert(1)' }] }, /^cp\[0\]\.href must be a link/],
+    [{ cp: [{ ...goodStanding, href: 'JaVaScRiPt:alert(1)' }] }, /^cp\[0\]\.href must be a link/],
+    [{ cp: [{ ...goodStanding, rating: '1500' }] }, /^cp\[0\]\.rating must be a number/],
+    [{ cp: [{ ...goodStanding, history: [1, null] }] }, /^cp\[0\]\.history\[1\] must be a number/],
     [{ facts: [['only one']] }, /^facts\[0\] must be a pair/],
     [{ facts: ['not a pair'] }, /^facts\[0\] must be a list$/],
     // one good and one bad section in the same save: nothing is written
@@ -598,7 +631,7 @@ test('PUT /api/content rejects bad shapes and names the section and the field', 
 test('PUT /api/content accepts good content, an empty link where the page allows one, and null', async () => {
   const body = {
     projects: [goodProject],
-    cp: [{ site: 'Codeforces', big: 'Pupil', note: 'n', href: '' }],
+    cp: [{ ...goodStanding, href: '' }],
     profile: { resume: '/resume.pdf', email: 'me@example.com', photoHover: '' },
     moreProjects: [{ title: 't', line: 'l', stack: 's', href: 'mailto:me@example.com' }],
     achievements: [{ big: '1', small: 's', back: 'b', image: '' }],

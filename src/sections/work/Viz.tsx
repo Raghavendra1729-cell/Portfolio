@@ -1,4 +1,4 @@
-import type { JSX } from 'react'
+import type { CSSProperties, JSX } from 'react'
 import type { VizKind } from '../../data'
 
 // The moving picture on a card's front. Each one is a few plain elements animated in CSS
@@ -8,6 +8,8 @@ const VOICE_BARS = 28
 const TOKENS = ['The', ' server', ' picks', ' one', ' token', ' at', ' a', ' time', ',', ' then', ' the', ' next', '.']
 const PIPELINE_STAGES = ['Test', 'Scan', 'Build', 'Push', 'Deploy']
 const SUGGESTIONS = ['multithreading', 'multithreaded server', 'multithreading in c++']
+
+const REQUESTS = [0.15, 0.5, 0.85]
 
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` })
 const times = (count: number) => Array.from({ length: count }, (_, i) => i)
@@ -97,6 +99,31 @@ function SearchViz() {
   )
 }
 
+// requests on one stretch of the way, spread out along it
+function Requests({ route }: { route: string }) {
+  return (
+    <div className={route}>
+      {REQUESTS.map((at) => (
+        <i key={at} style={{ '--at': at } as CSSProperties} />
+      ))}
+    </div>
+  )
+}
+
+// requests going through one gateway to two providers. The first provider fails.
+function GatewayViz() {
+  return (
+    <div className="viz gateway">
+      <Requests route="in" />
+      <Requests route="route one" />
+      <Requests route="route two" />
+      <b>Gateway</b>
+      <span className="one">Provider 1</span>
+      <span className="two">Provider 2</span>
+    </div>
+  )
+}
+
 const PICTURES: Record<VizKind, () => JSX.Element> = {
   server: ServerViz,
   voice: VoiceViz,
@@ -104,6 +131,7 @@ const PICTURES: Record<VizKind, () => JSX.Element> = {
   tokens: TokensViz,
   pipeline: PipelineViz,
   search: SearchViz,
+  gateway: GatewayViz,
 }
 
 // an unknown kind (say from saved content) shows the search picture

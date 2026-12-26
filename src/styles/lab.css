@@ -116,7 +116,7 @@
   color: #111;
   font-weight: 700;
 }
-/* Automatic is a switch, and the season on screen is a solid accent chip marked "Now" */
+/* "Surprise me" is a switch, and the season on screen is a solid accent chip marked "Now" */
 .lab-auto {
   width: 100%;
   display: flex;

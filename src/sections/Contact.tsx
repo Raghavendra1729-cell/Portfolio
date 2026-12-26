@@ -1,45 +1,50 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { useEffect, useRef } from 'react'
 import { ExternalLink } from '../components/ExternalLink'
-import { Kinetic } from '../components/Kinetic'
 import { profile } from '../data'
-import { calm, onceAt } from '../lib/motion'
+import { calm } from '../lib/motion'
+import { FlapRow } from './contact/FlapRow'
+import { startBoard } from './contact/board'
+import { CopyEmail } from './contact/CopyEmail'
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null)
   const mailto = `mailto:${profile.email}`
-  useGSAP(
-    () => {
-      if (calm) return
-      gsap.fromTo(
-        '.contact .giant span',
-        { yPercent: 118 },
-        {
-          yPercent: 0,
-          duration: 1.1,
-          stagger: 0.05,
-          ease: 'power4.out',
-          scrollTrigger: onceAt('.contact .giant', 'top 88%'),
-        },
-      )
-    },
-    { scope: ref },
-  )
+
+  useEffect(() => {
+    if (!calm && ref.current) return startBoard(ref.current)
+  }, [])
+
   return (
     <section className="contact" id="contact" ref={ref} aria-labelledby="contact-title">
       <h2 className="sr-only" id="contact-title">
         Contact
       </h2>
-      <p className="contact-line">
-        I am looking for backend, AI engineering, AI infrastructure and FDE roles. If you have one, write to me.
-      </p>
-      <Kinetic as="a" text="Say hello" href={mailto} />
-      <div className="links">
-        <a href={mailto}>{profile.email}</a>
-        <ExternalLink href={profile.github}>GitHub</ExternalLink>
-        <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-        <ExternalLink href={profile.resume}>Resume</ExternalLink>
+      <div className="say-grid">
+        {/* one link for the whole greeting. The text beside "Say" lies on top of its empty corner. */}
+        <a className="say" href={mailto} aria-label="Say hello, write me an email">
+          <span className="say-word" aria-hidden="true">
+            <span>S</span>
+            <span>a</span>
+            <span>y</span>
+          </span>
+          <FlapRow />
+        </a>
+        <div className="say-side">
+          <p>
+            I am looking for backend, AI engineering, AI infrastructure and FDE roles. If you have one, write to me.
+          </p>
+          <div className="acts">
+            <a className="btn solid" href={mailto}>
+              Write me an email
+            </a>
+            <CopyEmail email={profile.email} />
+          </div>
+          <div className="links">
+            <ExternalLink href={profile.github}>GitHub</ExternalLink>
+            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+            <ExternalLink href={profile.resume}>Resume</ExternalLink>
+          </div>
+        </div>
       </div>
     </section>
   )

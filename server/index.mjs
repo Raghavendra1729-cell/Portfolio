@@ -8,7 +8,9 @@
 //   auth.mjs      the admin token and the lock after too many wrong ones
 //   content.mjs   the checks for saved content sections
 //   messages.mjs  message rules, limits per minute, saving and the optional email
-//   github.mjs    the GitHub cache and the hourly call budget
+//   github.mjs    what I ask GitHub for and the hourly call budget
+//   ratings.mjs   my ratings on the coding sites
+//   cache.mjs     keeping answers from other sites for a while
 //   store.mjs     the JSON files in DATA_DIR
 //   static.mjs    serving the built site from dist/
 //   util.mjs      one small check the others share
@@ -18,7 +20,7 @@ import { config } from './config.mjs'
 import { handle } from './router.mjs'
 import { checkDataDir, writesFinished } from './store.mjs'
 import { forgetOldWrongTokens } from './auth.mjs'
-import { forgetOldFailures } from './github.mjs'
+import { forgetOldFailures } from './cache.mjs'
 import { forgetQuietAddresses } from './messages.mjs'
 
 let stopping = false
@@ -55,7 +57,7 @@ server.listen(config.port, config.host, async () => {
   }
 })
 
-// Once a minute, forget addresses that have been quiet, old GitHub failures and old wrong
+// Once a minute, forget addresses that have been quiet, old failures and old wrong
 // tokens. Without this the server would keep one entry for every visitor forever.
 // unref() means this timer alone does not keep the process running.
 setInterval(() => {

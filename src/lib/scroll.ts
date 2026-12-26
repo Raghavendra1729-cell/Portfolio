@@ -49,26 +49,3 @@ export function go(id: string) {
   else if (extra) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + NAV_OFFSET + extra)
   else el.scrollIntoView()
 }
-
-// how long the end of the page is held on screen after the look changed there
-const HOLD_MS = 1000
-
-function toBottom() {
-  const bottom = document.documentElement.scrollHeight - window.innerHeight
-  if (Math.abs(window.scrollY - bottom) < 1) return
-  if (lenis) {
-    lenis.resize()
-    lenis.scrollTo(bottom, { immediate: true, force: true })
-  } else window.scrollTo(0, bottom)
-}
-
-// A new look makes the page a little taller or shorter (up to about 90px), because its headings
-// wrap differently and its giant lines are a different height. When the look changes at the end
-// of the page, this keeps the end on screen while the new look settles, and tells Lenis, so
-// nothing jumps and Lenis does not pull the page back to where it thought it was.
-export function stayAtBottom() {
-  toBottom()
-  const watcher = new ResizeObserver(toBottom)
-  watcher.observe(document.body)
-  window.setTimeout(() => watcher.disconnect(), HOLD_MS)
-}

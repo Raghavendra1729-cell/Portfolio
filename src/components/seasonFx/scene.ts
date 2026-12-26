@@ -4,16 +4,19 @@ import type { Season, Theme } from '../../data'
 import { between } from '../../lib/random'
 import { FALL, isOffScreen, makeBit, moveBit, type Bit } from './bits'
 import { createDrift } from './drift'
+import { DESIGN_COUNT, createFlakes, pushAway, squashOf } from './flakes'
 import { paletteFor } from './palette'
 import { createPile } from './pile'
 import { createRings } from './rings'
-import { drawFlake, drawLeaf, drawRaindrop } from './shapes'
+import { drawLeaf, drawRaindrop } from './shapes'
 import { fitStage, type Stage } from './stage'
 import { scheduleStorm, stormFlash, stormStrength } from './storm'
-import { createThrown } from './thrown'
+import { createThrown, type Thrown } from './thrown'
 
 const LONGEST_FRAME = 0.05 // seconds. After a pause the bits move on by this much at most.
 const STORM_SPEED_UP = 0.35
+const FLAKE_GRAVITY = 60 // clicked snow floats down, much slower than petals
+const SQUASH = 0.6 // thrown petals and leaves are seen a little from the side
 // spring: a gust every 20 to 40 seconds, the first one a little sooner
 const GUST = {
   firstAfter: [8000, 12000], // ms: the least, and the random spread on top of it
@@ -36,25 +39,36 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
   window.addEventListener('resize', resize)
 
   const palette = paletteFor(kind, theme)
-  const { count } = FALL[kind]
-  const fresh = () => makeBit(kind, stage, palette.bits, true)
+  // a narrow screen gets fewer snowflakes, or the text would drown in them
+  const room = kind === 'winter' ? Math.max(0.45, Math.min(1, stage.width / 1200)) : 1
+  const count = Math.round(FALL[kind].count * room)
+  const fresh = (i: number) => makeBit(kind, stage, palette.bits, true, (i % count) / count)
   // twice as many as needed, so a storm can wake the second half. Parked ones are not drawn.
   const bits: Bit[] = Array.from({ length: count * 2 }, (_, i) => ({
-    ...makeBit(kind, stage, palette.bits, false),
+    ...makeBit(kind, stage, palette.bits, false, (i % count) / count),
     park: i >= count,
   }))
 
-  // the extras: thrown petals and kicked leaves (with gravity), rings, the leaf pile and the snow drift
-  const thrown = createThrown(stage, kind === 'spring' ? 'petal' : 'leaf')
+  // the extras: thrown petals, flakes and leaves (with gravity), rings, the leaf pile and the snow drift
+  const drawFlake = createFlakes(ctx)
+  const shape = kind === 'spring' ? 'petal' : 'leaf'
+  const thrown =
+    kind === 'winter'
+      ? createThrown(
+          stage,
+          (one: Thrown) => drawFlake({ ...one, depth: 1, shape: Math.floor(one.r) % DESIGN_COUNT }),
+          FLAKE_GRAVITY,
+        )
+      : createThrown(stage, (one: Thrown) => drawLeaf(ctx, shape, one, SQUASH))
   const rings = createRings(stage)
   const pile = createPile(stage)
-  const drift = createDrift(stage, palette.soft)
+  const drift = createDrift(stage, palette.soft, palette.edge)
   let gustAt = performance.now() + between(GUST.firstAfter)
   let gustFrom = -1e9
   scheduleStorm()
 
-  // pointer: a click on an empty part of the cover throws petals (spring) or leaves a ring (monsoon).
-  // A fast sweep low over the cover scatters the leaf pile (autumn).
+  // pointer: a click on an empty part of the cover throws snow (winter) or petals (spring), or leaves
+  // a ring (monsoon). Winter's flakes move out of the pointer's way. A fast sweep low over the cover scatters the leaf pile (autumn).
   const onCanvas = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect()
     return { x: e.clientX - box.left, y: e.clientY - box.top }
@@ -62,12 +76,17 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
   const down = (e: PointerEvent) => {
     if ((e.target as Element).closest?.(BUSY)) return
     const { x, y } = onCanvas(e)
-    if (kind === 'spring') thrown.throwPetals(x, y, palette.bits)
+    if (kind === 'winter' || kind === 'spring') thrown.burst(x, y, palette.bits)
     if (kind === 'monsoon') rings.click(x, y, palette.accent)
   }
   let lastX = 0
   let lastMove = 0
+  let pointer: { x: number; y: number } | null = null
+  const leave = () => {
+    pointer = null
+  }
   const move = (e: PointerEvent) => {
+    if (kind === 'winter') pointer = onCanvas(e)
     if (kind !== 'autumn' || pile.isEmpty()) return
     const { x, y } = onCanvas(e)
     const now = performance.now()
@@ -78,6 +97,7 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
   }
   host.addEventListener('pointerdown', down)
   host.addEventListener('pointermove', move)
+  host.addEventListener('pointerleave', leave)
 
   // the sideways push on the petals right now, 0 between gusts
   const gust = (now: number, storm: number) => {
@@ -105,7 +125,7 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
 
   const drawBit = (bit: Bit) => {
     ctx.fillStyle = ctx.strokeStyle = bit.c
-    if (kind === 'winter') drawFlake(ctx, bit.x, bit.y, bit.r)
+    if (kind === 'winter') drawFlake(bit, squashOf(bit.depth, bit.sway))
     else if (kind === 'monsoon') drawRaindrop(ctx, bit.x, bit.y)
     else drawLeaf(ctx, kind === 'spring' ? 'petal' : 'leaf', bit, 0.35 + 0.65 * Math.abs(Math.cos(bit.sway * 1.7)))
   }
@@ -126,14 +146,15 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
       if (bits[i].park) {
         if (asleep) return
         // the storm wakes it
-        bits[i] = fresh()
+        bits[i] = fresh(i)
       }
       const bit = bits[i]
       moveBit(kind, bit, dt, speed, wind)
+      if (pointer) pushAway(bit, pointer, dt)
       const offScreen = isOffScreen(bit, stage)
       if (landed(bit) || offScreen) {
         // a new one starts from the top in its place, or waits if the storm has passed
-        bits[i] = { ...fresh(), park: asleep }
+        bits[i] = { ...fresh(i), park: asleep }
         return
       }
       drawBit(bit)
@@ -172,6 +193,7 @@ export function startSeason(canvas: HTMLCanvasElement, kind: Season, theme: Them
     window.removeEventListener('resize', resize)
     host.removeEventListener('pointerdown', down)
     host.removeEventListener('pointermove', move)
+    host.removeEventListener('pointerleave', leave)
     ctx.clearRect(0, 0, stage.width, stage.height)
   }
 }

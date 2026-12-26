@@ -1,6 +1,6 @@
 // All the text on the page. A section saved from the admin page replaces the built-in one
 // (applyContent.ts).
-import type { GitHubData, Project, Skill, SkillRow } from './types.ts'
+import type { CpSite, GitHubData, Project, Skill, SkillRow } from './types.ts'
 
 export const profile = {
   name: 'Raghavendra',
@@ -94,7 +94,7 @@ export const skillRows: SkillRow[] = [
       },
       { key: 'Java', name: 'Java', note: 'Low level design practice and Spring Boot backends.' },
       { key: 'JS', name: 'JavaScript', note: 'A Chrome extension for CSES and several Node.js backends.' },
-      { key: 'TS', name: 'TypeScript', note: "Khaao's frontend, the Sasta Ollama debugger and this site." },
+      { key: 'TS', name: 'TypeScript', note: "Khaao's frontend, the Sasta Ollama web UI and this site." },
       { key: 'SQL', name: 'SQL', note: 'Schemas and queries in PostgreSQL and MySQL across my projects.' },
       { key: 'Go', name: 'Go', note: 'The backend of Khaao, the canteen ordering app.' },
       {
@@ -152,21 +152,29 @@ export const skillRows: SkillRow[] = [
   {
     group: 'Data and AI',
     keys: [
-      { key: 'PG', name: 'PostgreSQL', note: 'Khaao, the typeahead system, and a product search that uses pgvector.' },
+      {
+        key: 'PG',
+        name: 'PostgreSQL',
+        note: 'Usage rows in my LLM gateway, Khaao, the typeahead system and a pgvector product search.',
+      },
       { key: 'MyS', name: 'MySQL', note: 'Database coursework and query practice.' },
       { key: 'Mdb', name: 'MongoDB', note: 'Lost-n-Found, Hostel Hub and an e-commerce API.' },
-      { key: 'Rds', name: 'Redis', note: 'Three cache nodes behind a consistent-hash ring in the typeahead system.' },
+      {
+        key: 'Rds',
+        name: 'Redis',
+        note: 'Rate limits and a key cache in my LLM gateway, and a consistent-hash ring in the typeahead system.',
+      },
       { key: 'Qdr', name: 'Qdrant', note: 'Vector search behind Diablo and my document question-answering app.' },
       {
         key: 'RAG',
         name: 'Retrieval pipelines',
-        note: 'Hybrid dense and keyword retrieval, so Diablo answers from my real resume and code.',
+        note: 'Hybrid dense and keyword retrieval, so Diablo answers from my real notes and code.',
       },
       { key: 'LC', name: 'LangChain', note: 'Multi-tool agents built during my AI engineering coursework.' },
       {
         key: 'LLM',
         name: 'LLM APIs',
-        note: 'Hugging Face, Gemini and Meta models, called from agents and from a Chrome extension.',
+        note: 'Hugging Face, Gemini and Meta models. Diablo reaches its model through my own gateway.',
       },
       {
         key: 'VLM',
@@ -187,7 +195,7 @@ export const skillRows: SkillRow[] = [
       {
         key: 'Dkr',
         name: 'Docker',
-        note: 'Images for PlaceTrack, and local Redis and PostgreSQL for everything else.',
+        note: 'Images for PlaceTrack, and Compose stacks for my LLM gateway and Diablo.',
       },
       { key: 'K8s', name: 'Kubernetes', note: 'PlaceTrack runs on a cluster behind an Ingress, with health probes.' },
       { key: 'Helm', name: 'Helm', note: 'One chart that deploys the whole PlaceTrack app.' },
@@ -195,11 +203,11 @@ export const skillRows: SkillRow[] = [
       {
         key: 'GHA',
         name: 'GitHub Actions',
-        note: 'A five-job pipeline: tests, image build, security scan and deploy.',
+        note: 'A five-job pipeline for PlaceTrack, and push to deploy with rollback for Diablo and the gateway.',
       },
       { key: 'AWS', name: 'AWS', note: 'VPC and EKS for my DevOps capstone.' },
-      { key: 'Prom', name: 'Prometheus', note: 'Metrics from the PlaceTrack pods.' },
-      { key: 'Graf', name: 'Grafana', note: 'Dashboards on top of those metrics.' },
+      { key: 'Prom', name: 'Prometheus', note: 'Metrics from the PlaceTrack pods and from my LLM gateway.' },
+      { key: 'Graf', name: 'Grafana', note: 'Dashboards on top of those metrics, including three for the gateway.' },
       { key: 'Lnx', name: 'Linux', note: 'Where everything I build ends up running.' },
       { key: 'Git', name: 'Git', note: 'Every project on this page is on GitHub.' },
     ],
@@ -216,7 +224,7 @@ export const smallFixes = /hacktober|code-contribution|duck/i
 
 // Shown if GitHub cannot be reached. The live list replaces it.
 export const githubFallback: GitHubData = {
-  repos: 48,
+  repos: 49,
   prs: [
     {
       title: 'Completed the 90 percent of project',
@@ -268,28 +276,44 @@ export const projects: Project[] = [
   {
     id: 'diablo',
     title: 'Diablo',
-    line: 'An AI assistant that answers questions about me and books interviews on my calendar.',
+    line: 'An AI assistant that answers questions about me and books calls with me.',
     year: '2026',
-    tags: ['FastAPI', 'Qdrant', 'Voice'],
+    tags: ['FastAPI', 'Qdrant', 'Live tools'],
     detail:
-      'Ask it about my projects by phone or chat. It looks up my resume and repos first, then answers, and it can book a real slot on my calendar. Speech-to-text mangles email addresses, so I clean them up before the model sees them.',
-    stats: ['25 of my repos indexed', 'Books real interview slots'],
+      'Ask it about my projects, code or ratings. Ratings and GitHub activity are fetched live, code answers come from an index of my repos and list the files used, and it books a call through Cal.com. Its model calls go through my LLM gateway.',
+    stats: ['Right tool on 26 of 26 test questions', 'Books calls through Cal.com'],
     links: [
-      { label: 'Talk to it', href: 'https://raghav-1729-diablo-ai-agent.hf.space' },
+      { label: 'Talk to it', href: 'https://diablo-raghav.duckdns.org' },
       { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Diablo' },
     ],
     viz: 'voice',
     repo: 'Diablo',
   },
   {
+    id: 'llm-gateway',
+    title: 'LLM Gateway',
+    line: 'One service that every model call in my projects goes through.',
+    year: '2026',
+    tags: ['Redis', 'PostgreSQL', 'Docker'],
+    detail:
+      'It checks the key, applies rate limits and a daily token budget, picks a provider and streams the answer back. If a provider is down, it moves to the next one. I wrote it because my credit is small and shared, and nothing counted what each project spent.',
+    stats: ['400 requests a second on my laptop, all answered', '1,501 of 1,501 answered with a provider killed'],
+    links: [
+      { label: 'Open the live dashboard', href: 'https://gateway-raghav.duckdns.org' },
+      { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/llm-gateway' },
+    ],
+    viz: 'gateway',
+    repo: 'llm-gateway',
+  },
+  {
     id: 'sasta-ollama',
     title: 'Sasta Ollama',
-    line: 'A local AI chat server for Macs that shows every word the model considered.',
+    line: 'A small LLM server for Macs that answers several users at once.',
     year: '2026',
     tags: ['Apple MLX', 'FastAPI', 'React'],
     detail:
-      "I wrote the generation loop by hand on Apple's MLX instead of calling a ready-made one. A cache reuses the work done on a repeated system prompt, so the first word appears 22 to 50 times faster on my M2 and the output stays identical.",
-    stats: ['22 to 50 times faster first token', '19 backend tests'],
+      "I wrote the serving part on Apple's MLX: the decode loop, a cache for repeated system prompts, and continuous batching, so requests join and leave a running batch. With 8 users on my M2 it gives 157.6 tokens a second, against 30.0 with batching off. That off run was oddly low, so 3.7 times is the fairer gain, and long prompts are still slow.",
+    stats: ['157.6 tokens a second with 8 users', 'First token in 1.5 s with 8 users, 30 s without batching'],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/sasta-ollama' }],
     viz: 'tokens',
     repo: 'sasta-ollama',
@@ -308,19 +332,6 @@ export const projects: Project[] = [
     repo: 'Multithreaded-Http-Server',
   },
   {
-    id: 'browser-agent',
-    title: 'Browser agent',
-    line: 'An AI agent that looks at a web page and operates the browser itself.',
-    year: '2026',
-    tags: ['Python', 'Playwright', 'Vision model'],
-    detail:
-      'It takes a screenshot, a vision model picks one action such as a click or typing, and Playwright runs it. The hard part was stopping it from looping forever, so it has a 25-step cap, retries when the model fails, and a stop when it repeats itself.',
-    stats: ['25-step safety limit', '7 actions to choose from'],
-    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT' }],
-    viz: 'agent',
-    repo: 'WEB-AUTOMATION-AGENT',
-  },
-  {
     id: 'placetrack',
     title: 'PlaceTrack',
     line: 'A job tracker shipped through a full automated test, scan and deploy pipeline.',
@@ -334,22 +345,28 @@ export const projects: Project[] = [
     repo: 'placetrack-devops-capstone',
   },
   {
-    id: 'typeahead',
-    title: 'Typeahead',
-    line: 'A search-suggestion engine that spreads its cache across three Redis servers.',
+    id: 'browser-agent',
+    title: 'Browser agent',
+    line: 'An AI agent that looks at a web page and operates the browser itself.',
     year: '2026',
-    tags: ['FastAPI', 'Redis', 'PostgreSQL'],
+    tags: ['Python', 'Playwright', 'Vision model'],
     detail:
-      'A hash ring gives every prefix one home among three Redis servers. Saving each search straight to the database would be slow, so I collect them in memory and write in batches, and a background job refreshes the trending list every 30 seconds.',
-    stats: ['3 Redis cache nodes', '20,000 real queries seeded'],
-    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Typeahead-System' }],
-    viz: 'search',
-    repo: 'Typeahead-System',
+      'It takes a screenshot, a vision model picks one action such as a click or typing, and Playwright runs it. The hard part was stopping it from looping forever, so it has a 25-step cap, retries when the model fails, and a stop when it repeats itself.',
+    stats: ['25-step safety limit', '7 actions to choose from'],
+    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT' }],
+    viz: 'agent',
+    repo: 'WEB-AUTOMATION-AGENT',
   },
 ]
 
 // Shown as a plain list under the cards
 export const moreProjects = [
+  {
+    title: 'Typeahead',
+    line: 'Search suggestions with a cache spread over three Redis servers',
+    stack: 'FastAPI, Redis, PostgreSQL',
+    href: 'https://github.com/Raghavendra1729-cell/Typeahead-System',
+  },
   {
     title: 'Khaao',
     line: 'Canteen ordering app with live order updates',
@@ -388,26 +405,54 @@ export const moreProjects = [
   },
 ]
 
-// Competitive programming. Add the profile link in href; a row without one is not clickable.
-export const cp = [
+// Competitive programming, strongest first. The page shows these numbers at once and swaps in
+// the live ones from /api/ratings when they arrive. A row without a link in href is not clickable.
+export const cp: CpSite[] = [
   {
     site: 'LeetCode',
-    big: '1850',
-    note: '1000+ solved, 365-day badge',
     href: 'https://leetcode.com/u/Raghavendra-1729-cell/',
+    title: 'Knight',
+    rating: 1899,
+    max: 1899,
+    solved: 1002,
+    top: 4.79,
+    history: [1523, 1518, 1568, 1571, 1607, 1667, 1676, 1687, 1683, 1733, 1738, 1769, 1793, 1783, 1844, 1899],
   },
   {
     site: 'CodeChef',
-    big: '3 star',
-    note: 'Highest rating 1661',
     href: 'https://www.codechef.com/users/raghav1729420',
+    title: '3 star',
+    rating: 1605,
+    max: 1661,
+    solved: 0,
+    top: 0,
+    history: [
+      952, 1047, 1219, 1309, 1365, 1396, 1474, 1483, 1492, 1508, 1525, 1512, 1532, 1533, 1569, 1604, 1596, 1593, 1627,
+      1661, 1646, 1651, 1644, 1627, 1605, 1578, 1609, 1623, 1629, 1637, 1605,
+    ],
   },
-  { site: 'AtCoder', big: '1070', note: 'Highest rating', href: 'https://atcoder.jp/users/Raghav1729' },
   {
     site: 'Codeforces',
-    big: 'Pupil',
-    note: '',
     href: 'https://codeforces.com/profile/Raghav1729420',
+    title: 'Specialist',
+    rating: 1424,
+    max: 1424,
+    solved: 0,
+    top: 0,
+    history: [447, 762, 1072, 1155, 1272, 1339, 1347, 1371, 1424],
+  },
+  {
+    site: 'AtCoder',
+    href: 'https://atcoder.jp/users/Raghav1729',
+    title: 'Green',
+    rating: 1126,
+    max: 1126,
+    solved: 0,
+    top: 0,
+    history: [
+      12, 48, 76, 103, 173, 198, 209, 274, 337, 363, 449, 380, 400, 458, 498, 528, 590, 647, 708, 763, 775, 789, 878,
+      912, 946, 979, 968, 951, 968, 969, 939, 1018, 1058, 1126,
+    ],
   },
 ]
 

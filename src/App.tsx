@@ -6,13 +6,12 @@ import { Lab } from './components/Lab'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
 import { SHOW_OPEN_SOURCE, type LookChoice } from './data'
-import { usePageEnd } from './hooks/usePageEnd'
 import { usePageLook } from './hooks/usePageLook'
 import { useSettings } from './hooks/useSettings'
 import { useSound } from './hooks/useSound'
 import { calm } from './lib/motion'
-import { startScroll, stayAtBottom } from './lib/scroll'
-import { bottomCentre, canGrowIn, centreOf, growInFrom, type Point } from './lib/seasonSwitch'
+import { startScroll } from './lib/scroll'
+import { canGrowIn, centreOf, growInFrom, type Point } from './lib/seasonSwitch'
 import { markSeen, seenBefore } from './lib/storage'
 import { About } from './sections/About'
 import { Achievements } from './sections/Achievements'
@@ -59,9 +58,10 @@ export default function App() {
   }, [])
 
   const settings = useSettings()
-  const { choice, today, look, falling, theme, pack, song } = settings
+  const { choice, look, falling, theme, pack, song } = settings
   usePageLook(theme, settings.onPage)
-  const { soundOn, music, toggleSound, toggleMusic, nextSong, shuffle, pickPack, pickSong } = useSound(settings)
+  const { soundOn, waiting, music, toggleSound, toggleMusic, nextSong, shuffle, pickPack, pickSong } =
+    useSound(settings)
 
   // A new look grows in as a circle from a point on the screen (a view transition).
   // Without view transitions, or with reduced motion, it just switches.
@@ -72,12 +72,6 @@ export default function App() {
   const chooseLook = (next: LookChoice, from?: HTMLElement) =>
     switchLook(() => settings.chooseLook(next), from && centreOf(from))
   const changeTheme = (from: HTMLElement) => chooseLook(settings.nextLook, from)
-  // At the end of the page the site moves on to the next look by itself, from the bottom of the screen.
-  usePageEnd(() => {
-    switchLook(settings.passToNextLook, bottomCentre())
-    stayAtBottom()
-  })
-
   const closeLab = (focusBack: boolean) => {
     setLabOpen(false)
     if (focusBack) lookRef.current?.focus()
@@ -92,6 +86,7 @@ export default function App() {
       <Guard name="nav">
         <Nav
           soundOn={soundOn}
+          waiting={waiting}
           toggleSound={toggleSound}
           labOpen={labOpen}
           lookRef={lookRef}
@@ -103,7 +98,7 @@ export default function App() {
           open={labOpen}
           close={closeLab}
           opener={lookRef}
-          look={{ choice, today, look, pack, song, soundOn, custom: settings.custom }}
+          look={{ choice, look, pack, song, soundOn, custom: settings.custom }}
           actions={{ chooseLook, pickPack, pickSong, toggleSound, shuffle, reset: settings.clearPicks }}
         />
       </Guard>

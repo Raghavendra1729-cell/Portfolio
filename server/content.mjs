@@ -14,7 +14,7 @@ import { isObject } from './util.mjs'
 // What a check throws. The route turns it into a 400 with the same words.
 export class InvalidContent extends Error {}
 
-const VIZ = ['server', 'voice', 'agent', 'tokens', 'pipeline', 'search']
+const VIZ = ['server', 'voice', 'agent', 'tokens', 'pipeline', 'search', 'gateway']
 const MAX_TEXT = 2000
 const MAX_LINK = 500
 const MAX_EMAIL = 254
@@ -42,6 +42,11 @@ const linkOrEmpty = (value, where) => (value === '' ? '' : link(value, where))
 const email = (value, where) => {
   str(value, where, MAX_EMAIL)
   if (!EMAIL.test(value)) bad(where, 'must be an email address like name@example.com')
+  return value
+}
+const num = (value, where) => {
+  if (value === undefined) bad(where, 'is missing')
+  if (!Number.isFinite(value) || value < 0) bad(where, 'must be a number that is 0 or more')
   return value
 }
 const oneOf = (choices) => (value, where) => {
@@ -98,7 +103,9 @@ const CHECKS = {
     viz: oneOf(VIZ),
   })),
   moreProjects: list(shape({ title: str, line: str, stack: str, href: link })),
-  cp: list(shape({ site: str, big: str, note: str, href: linkOrEmpty })),
+  cp: list(shape({
+    site: str, href: linkOrEmpty, title: str, rating: num, max: num, solved: num, top: num, history: list(num),
+  })),
   facts: list((value, where) => {
     const pair = texts(value, where)
     if (pair.length !== 2) bad(where, 'must be a pair like ["Label", "Value"]')

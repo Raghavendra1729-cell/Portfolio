@@ -1,6 +1,5 @@
 // Switching look: the new one grows in as a circle from a point on the screen (a view transition).
-// The point is the chip or button that was clicked, or the bottom of the screen when the page
-// moves on by itself at its end.
+// The point is the chip or button that was clicked.
 import { calm } from './motion'
 
 const GROW_MS = 800
@@ -12,7 +11,6 @@ export const centreOf = (el: HTMLElement): Point => {
   const box = el.getBoundingClientRect()
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
-export const bottomCentre = (): Point => ({ x: innerWidth / 2, y: innerHeight })
 
 // Without view transitions, or with reduced motion, the look just switches.
 export const canGrowIn = () => !calm && typeof document.startViewTransition === 'function'

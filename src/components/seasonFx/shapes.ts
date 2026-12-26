@@ -1,16 +1,9 @@
-// The shapes that fall: a snowflake, a raindrop, and a petal or leaf.
-import { FULL_CIRCLE } from './stage'
+// The shapes that fall: a raindrop, and a petal or leaf. Snowflakes are in flakes.ts.
 
 type Ctx = CanvasRenderingContext2D
 export type LeafShape = 'petal' | 'leaf'
 
 const DROP = { width: 1.3, lean: 5, length: 26 }
-
-export function drawFlake(ctx: Ctx, x: number, y: number, radius: number) {
-  ctx.beginPath()
-  ctx.arc(x, y, radius, 0, FULL_CIRCLE)
-  ctx.fill()
-}
 
 export function drawRaindrop(ctx: Ctx, x: number, y: number) {
   ctx.lineWidth = DROP.width

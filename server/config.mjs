@@ -9,6 +9,7 @@
 //   GITHUB_TOKEN  optional, raises GitHub's hourly limit
 //   REPOS         comma separated repo names /api/repo/:name may ask GitHub about.
 //                 Default: the six project repos in src/data.ts.
+//   CODEFORCES_HANDLE, LEETCODE_USER, ATCODER_USER, CODECHEF_USER   my handles, for /api/ratings
 //   RESEND_API_KEY, NOTIFY_EMAIL   optional. With both set, every new message is also
 //                 emailed to NOTIFY_EMAIL through resend.com. NOTIFY_FROM changes the sender.
 //   TRUST_PROXY   how many proxies sit in front of the server. Default 0, which means the
@@ -16,8 +17,8 @@
 //   FRAME_ANCESTORS  which sites may show this one inside an iframe.
 //                 Default: itself and huggingface.co, because a Space page is an iframe.
 //
-// These are only here so server/test.mjs can run without the real site or the real GitHub:
-//   DIST_DIR, GITHUB_API, REQUEST_TIMEOUT_MS, ADMIN_LOCK_MS (how long wrong tokens count and
+// These are only here so server/test.mjs can run without the real site, GitHub or coding sites:
+//   DIST_DIR, GITHUB_API, CODEFORCES_API, LEETCODE_API, ATCODER_API, CODECHEF_URL, REQUEST_TIMEOUT_MS, ADMIN_LOCK_MS (how long wrong tokens count and
 //   how long a lock lasts, default 10 minutes), GITHUB_CAP (GitHub calls an hour, default 50,
 //   or 4000 with GITHUB_TOKEN), RESEND_API
 
@@ -32,8 +33,8 @@ const text = (name, fallback = '') => env[name] || fallback
 const number = (name, fallback) => Number(env[name]) || fallback
 const names = (value) => value.split(',').map((name) => name.trim()).filter(Boolean)
 
-const DEFAULT_REPOS = 'Diablo,sasta-ollama,Multithreaded-Http-Server,WEB-AUTOMATION-AGENT,' +
-  'placetrack-devops-capstone,Typeahead-System'
+const DEFAULT_REPOS = 'Diablo,llm-gateway,sasta-ollama,Multithreaded-Http-Server,' +
+  'placetrack-devops-capstone,WEB-AUTOMATION-AGENT'
 
 const githubToken = text('GITHUB_TOKEN')
 
@@ -52,6 +53,15 @@ export const config = Object.freeze({
   githubCallsPerHour: number('GITHUB_CAP', githubToken ? 4000 : 50),
   // /api/repo/:name only asks GitHub about these, plus the repos of a saved projects section.
   repos: Object.freeze(names(text('REPOS', DEFAULT_REPOS))),
+
+  codeforcesApi: text('CODEFORCES_API', 'https://codeforces.com'),
+  codeforcesHandle: text('CODEFORCES_HANDLE', 'Raghav1729420'),
+  leetcodeApi: text('LEETCODE_API', 'https://leetcode.com'),
+  leetcodeUser: text('LEETCODE_USER', 'Raghavendra-1729-cell'),
+  atcoderApi: text('ATCODER_API', 'https://atcoder.jp'),
+  atcoderUser: text('ATCODER_USER', 'Raghav1729'),
+  codechefUrl: text('CODECHEF_URL', 'https://www.codechef.com'),
+  codechefUser: text('CODECHEF_USER', 'raghav1729420'),
 
   resendApiKey: text('RESEND_API_KEY'),
   resendApi: text('RESEND_API', 'https://api.resend.com'),

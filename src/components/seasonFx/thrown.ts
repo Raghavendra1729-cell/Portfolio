@@ -1,6 +1,5 @@
-// Petals thrown by a click (spring) and leaves kicked out of the pile (autumn). Unlike the bits
-// that fall on their own, these fly on a curve: they have a speed, gravity and a little air drag.
-import { drawLeaf, type LeafShape } from './shapes'
+// Petals (spring) and snowflakes (winter) thrown by a click, and leaves kicked out of the pile
+// (autumn). Unlike the bits that fall on their own, these fly on a curve: they have a speed, gravity and a little air drag.
 import { TURN, type Stage } from './stage'
 
 // vx, vy: speed in px a second. vs: how fast it spins. g: its own gravity.
@@ -20,15 +19,15 @@ const MOST_PETALS = 80
 const PETALS_PER_CLICK = 14
 const PETAL_GRAVITY = 170
 const AIR_DRAG = 0.8
-const SQUASH = 0.6
 const OFF_SCREEN = { below: 30, left: 40, right: 40 }
 
-export function createThrown(stage: Stage, shape: LeafShape) {
+// drawOne draws one of them. gravity is how hard a clicked handful is pulled down.
+export function createThrown(stage: Stage, drawOne: (one: Thrown) => void, gravity = PETAL_GRAVITY) {
   let flying: Thrown[] = []
   return {
     add: (one: Thrown) => flying.push(one),
-    // a click on the cover throws a handful of petals out from that spot, a little upwards
-    throwPetals: (x: number, y: number, colours: string[]) => {
+    // a click on the cover throws a handful of petals or flakes out from that spot, a little upwards
+    burst: (x: number, y: number, colours: string[]) => {
       if (flying.length >= MOST_PETALS) return
       for (let k = 0; k < PETALS_PER_CLICK; k++) {
         const angle = Math.random() * TURN
@@ -42,13 +41,13 @@ export function createThrown(stage: Stage, shape: LeafShape) {
           spin: Math.random() * 6,
           vs: (Math.random() - 0.5) * 8,
           c: colours[k % colours.length],
-          g: PETAL_GRAVITY,
+          g: gravity,
         })
       }
     },
-    // thrown petals and kicked leaves fall with gravity and a little air drag
+    // everything thrown falls with gravity and a little air drag
     draw: (dt: number) => {
-      const { ctx, width: W, height: H } = stage
+      const { width: W, height: H } = stage
       flying = flying.filter((f) => {
         f.vy += f.g * dt
         f.vx *= 1 - AIR_DRAG * dt
@@ -56,7 +55,7 @@ export function createThrown(stage: Stage, shape: LeafShape) {
         f.y += f.vy * dt
         f.spin += f.vs * dt
         if (f.y > H + OFF_SCREEN.below || f.x < -OFF_SCREEN.left || f.x > W + OFF_SCREEN.right) return false
-        drawLeaf(ctx, shape, f, SQUASH)
+        drawOne(f)
         return true
       })
     },

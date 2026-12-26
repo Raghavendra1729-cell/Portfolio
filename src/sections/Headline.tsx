@@ -8,15 +8,13 @@ import { go } from '../lib/scroll'
 // n is the number, tail what is written right after it, to the section the tile scrolls to
 type Tile = { n: number; tail: string; label: string; to: string }
 
-/* The four big numbers under the cover. The repo count is live from GitHub. */
+/* The two big numbers under the cover. The repo count is live from GitHub. */
 export function Headline() {
   const ref = useRef<HTMLElement>(null)
   const { repos } = useGitHub()
   const tiles: Tile[] = [
     { n: 1000, tail: '+', label: 'problems solved in competitive programming', to: 'cp' },
-    { n: 2, tail: '', label: 'terms as a teaching assistant for DSA', to: 'experience' },
     { n: repos, tail: '', label: 'public repositories on GitHub', to: 'work' },
-    { n: 365, tail: '', label: 'days in a row solving problems on LeetCode', to: 'cp' },
   ]
   // runs again when the live repo count arrives, so that tile counts up to the new number
   useGSAP(

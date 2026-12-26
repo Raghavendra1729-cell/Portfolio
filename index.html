@@ -4,30 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Raghavendra Linga, software engineer. Servers, agents and backend systems." />
-    <!-- the theme colour is changed by applyTheme (src/lib/theme.ts) to match the look's theme (Paper's, the default) -->
-    <meta name="theme-color" content="#f1eee7" />
+    <!-- the theme colour is changed by applyTheme (src/lib/theme.ts) to match the look on screen -->
+    <meta name="theme-color" content="#111111" />
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://raghav-1729-portfolio.hf.space/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://raghav-1729-portfolio.hf.space/" />
     <meta property="og:title" content="Raghavendra Linga, software engineer" />
-    <meta property="og:description" content="Raghavendra Linga, software engineer. Servers, agents and backend systems." />
+    <meta
+      property="og:description"
+      content="Raghavendra Linga, software engineer. Servers, agents and backend systems."
+    />
     <meta property="og:image" content="https://raghav-1729-portfolio.hf.space/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Raghavendra Linga, software engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Raghavendra Linga, software engineer" />
-    <meta name="twitter:description" content="Raghavendra Linga, software engineer. Servers, agents and backend systems." />
+    <meta
+      name="twitter:description"
+      content="Raghavendra Linga, software engineer. Servers, agents and backend systems."
+    />
     <meta name="twitter:image" content="https://raghav-1729-portfolio.hf.space/og.jpg" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="preload" as="image" href="/photo.jpg" fetchpriority="high" />
     <title>Raghavendra Linga, software engineer</title>
+    <!-- the look is drawn after the script loads, so until then the page is plain dark, not a wrong colour -->
+    <style>
+      html {
+        background: #111;
+        color: #fff;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="max-width: 40rem; margin: 0 auto; padding: 48px 20px; font-family: system-ui, sans-serif; line-height: 1.5">
+      <div
+        style="
+          max-width: 40rem;
+          margin: 0 auto;
+          padding: 48px 20px;
+          font-family: system-ui, sans-serif;
+          line-height: 1.5;
+        "
+      >
+        <!-- links take the white text colour, the default blue is hard to read on dark -->
+        <style>
+          a {
+            color: inherit;
+          }
+        </style>
         <h1>Raghavendra Linga</h1>
         <p>Software engineer in Bengaluru, class of 2028. I build servers, agents and the systems under them.</p>
         <p>This page needs JavaScript. You can still reach me here:</p>

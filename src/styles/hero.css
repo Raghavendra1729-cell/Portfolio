@@ -25,6 +25,9 @@
   font-weight: inherit;
   font-size: inherit;
 }
+.cover h1 > span {
+  display: block;
+}
 .cover .giant {
   text-align: left;
   padding: 0.05em 0 0.14em;

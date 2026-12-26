@@ -15,6 +15,8 @@ import { go } from '../lib/scroll'
 const PHOTO = '/photo.jpg'
 // how far the photo leans towards the pointer, in degrees, from one edge of the screen to the other
 const TILT = { sideways: 18, upDown: 12 }
+// how far each giant line has moved when the cover is gone, in percent of its width
+const LINES_APART = 28
 
 // the cover's entrance: the giant lines rise, the photo spins in, then the small text fades up
 function playEntrance() {
@@ -33,6 +35,23 @@ function playEntrance() {
       { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 },
       0.7,
     )
+}
+
+// on scroll the two giant lines slide apart, and come back on the way up. It moves a wrapper around
+// each line, so it never touches the letters (entrance, cursor stretch) or the line's own lean.
+function partLines(hero: HTMLElement) {
+  const slide = (line: string, to: number) =>
+    gsap.fromTo(
+      line,
+      { xPercent: 0 },
+      {
+        xPercent: to,
+        ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+      },
+    )
+  slide('.slide-first', -LINES_APART)
+  slide('.slide-second', LINES_APART)
 }
 
 // the photo leans towards the pointer while it moves over the cover
@@ -98,6 +117,7 @@ export function Hero({ ready, season, theme, changeTheme, changeMusic }: HeroPro
         ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
       })
+      partLines(hero)
       return tiltWithPointer(hero)
     },
     { scope: ref, dependencies: [ready] },
@@ -124,8 +144,12 @@ export function Hero({ ready, season, theme, changeTheme, changeMusic }: HeroPro
             </p>
           </div>
           <h1 aria-label={cover.join(' ')}>
-            <Kinetic text={cover[0]} className="l1" cap={0.2} aria-hidden="true" />
-            <Kinetic text={cover[1]} className="l2" cap={0.28} aria-hidden="true" />
+            <span className="slide-first">
+              <Kinetic text={cover[0]} className="l1" cap={0.2} aria-hidden="true" />
+            </span>
+            <span className="slide-second">
+              <Kinetic text={cover[1]} className="l2" cap={0.28} aria-hidden="true" />
+            </span>
           </h1>
           {/* every tag goes to the contact section, because that is what someone with such a role wants next */}
           <ul className="roles" aria-label="Roles I am open to. Each one goes to the contact section">

@@ -2,7 +2,7 @@
 // window does, so everything reads it from here each frame.
 export type Stage = { ctx: CanvasRenderingContext2D; width: number; height: number }
 
-const SHARPEST = 2 // very dense screens are drawn at 2x at most, more only costs time
+export const SHARPEST = 2 // very dense screens are drawn at 2x at most, more only costs time
 
 export function fitStage(stage: Stage, canvas: HTMLCanvasElement) {
   const density = Math.min(window.devicePixelRatio || 1, SHARPEST)

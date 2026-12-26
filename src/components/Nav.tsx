@@ -17,13 +17,14 @@ const LINKS = [
 
 type NavProps = {
   soundOn: boolean
+  waiting: boolean // the browser has not let the sound start yet
   toggleSound: () => void
   labOpen: boolean
   lookRef: RefObject<HTMLButtonElement | null>
   toggleLab: () => void
 }
 
-export function Nav({ soundOn, toggleSound, labOpen, lookRef, toggleLab }: NavProps) {
+export function Nav({ soundOn, waiting, toggleSound, labOpen, lookRef, toggleLab }: NavProps) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLButtonElement>(null)
   // Escape closes the small-screen menu and puts focus back on the menu button.
@@ -32,6 +33,8 @@ export function Nav({ soundOn, toggleSound, labOpen, lookRef, toggleLab }: NavPr
     setOpen(false)
     menuRef.current?.focus()
   })
+  const tapFirst = waiting && !soundOn
+  const soundLabel = tapFirst ? 'Tap for sound' : soundOn ? 'Sound on' : 'Sound off'
   const toTop = (e: MouseEvent) => {
     e.preventDefault()
     go('top')
@@ -71,13 +74,13 @@ export function Nav({ soundOn, toggleSound, labOpen, lookRef, toggleLab }: NavPr
         className={`eq ${soundOn ? 'on' : ''}`}
         onClick={toggleSound}
         aria-pressed={soundOn}
-        aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
+        aria-label={tapFirst ? soundLabel : soundOn ? 'Turn sound off' : 'Turn sound on'}
       >
         <i />
         <i />
         <i />
         <i />
-        <span>{soundOn ? 'Sound on' : 'Sound off'}</span>
+        <span>{soundLabel}</span>
       </button>
     </header>
   )

@@ -1,44 +1,178 @@
-/* ---------- contact ---------- */
+/* ---------- contact: the ending, a band in the contrast colours ---------- */
 .contact {
-  padding: clamp(90px, 12vw, 180px) 0 48px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px var(--pad) 100px;
+  background: var(--bg2);
+  color: var(--fg2);
+  overflow: clip;
+}
+.contact :focus-visible {
+  outline-color: var(--fg2);
+}
+.say-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(24px, 5vw, 90px);
+  row-gap: clamp(20px, 4svh, 48px);
+}
+.say {
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+.say-word {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  font-size: min(23vw, 40svh);
+  font-weight: 900;
+  font-stretch: 100%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  /* the letters rise out of this box. The space below is for the tail of the y. */
+  padding: 0 0.04em 0.16em 0;
+  margin-bottom: -0.16em;
   overflow: hidden;
 }
-.contact-line {
-  padding: 0 var(--pad);
-  font-size: clamp(1.4rem, 2.7vw, 2.8rem);
-  font-weight: 600;
+.say-word span {
+  display: inline-block;
+}
+
+.say-side {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  /* above the link, which covers this cell too */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: clamp(14px, 2.4svh, 24px);
+}
+.say-side p {
+  max-width: 30ch;
+  text-wrap: balance;
+  font-size: clamp(1.35rem, 2.3vw, 2.3rem);
+  font-weight: 650;
   font-stretch: 88%;
   line-height: 1.12;
-  max-width: 36ch;
   letter-spacing: -0.012em;
-  margin-bottom: 3vw;
 }
-/* The giant line fits itself to this element's width (Kinetic), so the page padding goes on the
-   element as a margin. It starts at the left like everything else on the page. The line fills 97%
-   of the width, so its right end stays inside the padding too. */
-.contact .giant {
-  margin: 0 var(--pad);
-  text-align: left;
-  /* a letter this big has about 0.04em of empty space on its left, so the line is pulled back by
-     most of that and the ink (not the letter's box) sits on the page padding. Not all of it, because
-     this element clips what sticks out and the narrow monsoon letters have less empty space. */
-  text-indent: -0.03em;
+.contact .btn {
+  border: 2px solid var(--fg2);
+}
+.contact .btn.solid {
+  background: var(--fg2);
+  color: var(--bg2);
+}
+.contact button.btn:hover {
+  background: var(--fg2);
+  color: var(--bg2);
+}
+.copy-note {
+  font-weight: 650;
+  align-self: center;
+  user-select: all;
+}
+.copy-note:empty {
+  display: none;
 }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 40px;
-  padding: 0 var(--pad);
-  margin-top: 2vw;
-  font-size: clamp(1.2rem, 1.9vw, 1.8rem);
-  font-weight: 650;
+  gap: 10px 32px;
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+  font-weight: 700;
   font-stretch: 90%;
 }
 .links a {
   text-decoration: underline;
   text-underline-offset: 6px;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
 }
 .links a:hover {
-  text-decoration-thickness: 3.5px;
+  text-decoration-thickness: 5px;
+}
+
+/* ---------- the flap tiles ---------- */
+.board {
+  --half-gap: clamp(2px, 0.55vw, 9px);
+  grid-column: 1 / -1;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  height: clamp(110px, 40svh, 440px);
+  /* half a gap on each side of every tile, taken back at the two ends of the row */
+  margin: 0 calc(-1 * var(--half-gap));
+}
+/* --grow is 1 for a tile with a letter and 0 for one the word does not need */
+.slot {
+  flex: var(--grow) 1 0;
+  min-width: 0;
+  padding: 0 calc(var(--grow) * var(--half-gap));
+  opacity: calc(var(--grow) * 3);
+}
+.drop,
+.crook,
+.lean,
+.flap {
+  display: block;
+  position: relative;
+  height: 100%;
+}
+.drop {
+  transform-origin: 50% 100%;
+}
+.crook {
+  rotate: var(--crook);
+}
+.slot:nth-child(4n + 1) {
+  --crook: -2.4deg;
+}
+.slot:nth-child(4n + 2) {
+  --crook: 1.8deg;
+}
+.slot:nth-child(4n + 3) {
+  --crook: -1deg;
+}
+.slot:nth-child(4n) {
+  --crook: 2.6deg;
+}
+.lean {
+  perspective: 900px;
+}
+.flap {
+  transform-style: preserve-3d;
+}
+/* the edge is in the tile's text colour, so a tile still shows when its fill is the band's colour */
+.side-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  border-radius: clamp(9px, 1.7vw, 28px);
+  border: clamp(3px, 0.45vw, 7px) solid var(--cf);
+  background: var(--cb);
+  color: var(--cf);
+  backface-visibility: hidden;
+}
+.side-face.back {
+  transform: rotateX(180deg);
+}
+.side-face b {
+  font-size: min(96cqh, 142cqw);
+  font-weight: 900;
+  font-stretch: 68%;
+  line-height: 1;
+  /* lowercase letters sit low in their box, so they are lifted to look centred */
+  translate: 0 -0.05em;
 }

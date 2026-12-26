@@ -59,8 +59,11 @@
   background: currentColor;
   border-radius: 2px;
 }
+/* as wide as the longest label, "Tap for sound", so the bar does not jump when the words change */
 .eq span {
   margin-left: 7px;
+  min-width: 6.8em;
+  text-align: left;
 }
 .eq.on i {
   animation: eq 0.7s ease-in-out infinite alternate;

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { QuickSwitch } from '../components/QuickSwitch'
@@ -20,6 +20,17 @@ export function About({ music, song, toggleMusic, nextSong, changeTheme }: About
   useGSAP(
     () => {
       if (calm) return
+      // the words of the bio fill in from faint to full as they are scrolled through
+      gsap.fromTo(
+        '.bio .word',
+        { opacity: 0.35 },
+        {
+          opacity: 1,
+          stagger: 0.1,
+          ease: 'none',
+          scrollTrigger: { trigger: '.bio-text', start: 'top 90%', end: 'center center', scrub: true },
+        },
+      )
       // the photo swings open like a door, and the facts slide in from the right
       gsap.fromTo(
         '.about-pic .inner',
@@ -67,9 +78,17 @@ export function About({ music, song, toggleMusic, nextSong, changeTheme }: About
           <QuickSwitch changeTheme={changeTheme} changeMusic={nextSong} />
         </div>
         <div className="bio">
-          {bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <div className="bio-text">
+            {bio.map((paragraph) => (
+              <p key={paragraph}>
+                {paragraph.split(' ').map((word, i) => (
+                  <Fragment key={i}>
+                    <span className="word">{word}</span>{' '}
+                  </Fragment>
+                ))}
+              </p>
+            ))}
+          </div>
           <ul className="facts">
             {facts.map(([what, detail]) => (
               <li key={what}>

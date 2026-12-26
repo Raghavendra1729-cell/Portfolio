@@ -1,4 +1,4 @@
-/* ---------- looks: the four seasons, Midnight and Paper ----------
+/* ---------- looks: the four seasons ----------
    App puts the look on <html> as data-season. Each look changes the feel of the big type, the mark between
    ribbon words and the flip of the tiles. The ribbon speed, the card flips and the cover particles
    are in lib/season.ts and components/seasonFx. Kinetic reads --g-wdth and --g-wght to size the
@@ -15,14 +15,14 @@
   --flip-dur: 0.75s;
   --flip-ease: cubic-bezier(0.3, 1.4, 0.4, 1);
 }
-/* winter: wide, crisp and still. Clean flips, no overshoot. */
+/* winter: crisp paper type, lighter and still. Clean flips, no overshoot. */
 [data-season='winter'] {
-  --g-wdth: 112;
-  --g-wght: 760;
-  --g-track: 0em;
-  --h-stretch: 84%;
-  --h-wght: 780;
-  --h-track: 0em;
+  --g-wdth: 84;
+  --g-wght: 620;
+  --g-track: -0.025em;
+  --h-stretch: 76%;
+  --h-wght: 600;
+  --h-track: -0.025em;
   --flip-dur: 0.8s;
   --flip-ease: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -62,28 +62,6 @@
   --h-rot: -1.5deg;
   --flip-dur: 1.1s;
   --flip-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
-}
-/* midnight: the widest and lightest, and nothing overshoots */
-[data-season='midnight'] {
-  --g-wdth: 120;
-  --g-wght: 640;
-  --g-track: 0.01em;
-  --h-stretch: 88%;
-  --h-wght: 650;
-  --h-track: 0em;
-  --flip-dur: 0.95s;
-  --flip-ease: cubic-bezier(0.6, 0, 0.3, 1);
-}
-/* paper: a lighter, slightly narrow face set like a magazine headline. Flips turn like a page. */
-[data-season='paper'] {
-  --g-wdth: 84;
-  --g-wght: 620;
-  --g-track: -0.025em;
-  --h-stretch: 76%;
-  --h-wght: 600;
-  --h-track: -0.025em;
-  --flip-dur: 0.7s;
-  --flip-ease: cubic-bezier(0.45, 0, 0.3, 1);
 }
 /* the mark between ribbon words, drawn in CSS because these glyphs are not in Archivo */
 [data-season='winter'] .track span i {
@@ -189,20 +167,6 @@
   height: 0.56em;
   border-radius: 0 100% 0 100%;
   transform: rotate(-10deg);
-}
-/* midnight: a crescent moon, made of a round mark with only its left edge filled in */
-[data-season='midnight'] .track span i {
-  width: 0.62em;
-  height: 0.62em;
-  background: none;
-  box-shadow: inset 0.2em 0 0 currentColor;
-  transform: rotate(-24deg);
-}
-/* paper: the small square that ends a magazine article */
-[data-season='paper'] .track span i {
-  width: 0.4em;
-  height: 0.4em;
-  border-radius: 0;
 }
 
 /* switching look: the new one grows in as a circle from the chip or button that was clicked.

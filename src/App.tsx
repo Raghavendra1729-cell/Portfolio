@@ -19,14 +19,13 @@ import { Bottle } from './sections/Bottle'
 import { Competitive } from './sections/Competitive'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
-import { Headline } from './sections/Headline'
 import { Hero } from './sections/Hero'
 import { OpenSource } from './sections/OpenSource'
 import { Ribbons } from './sections/Ribbons'
 import { Skills } from './sections/Skills'
 import { Work } from './sections/Work'
 
-// the words on the two pairs of ribbons: under the numbers (what I work with and what I built),
+// the words on the two pairs of ribbons: under the cover (what I work with and what I built),
 // and above the contact section
 const RIBBONS_TOP = {
   a: ['Python', 'C++', 'FastAPI', 'Redis', 'PostgreSQL', 'Docker', 'Kubernetes'],
@@ -105,9 +104,6 @@ export default function App() {
       <main>
         <Guard name="cover">
           <Hero ready={ready} season={falling} theme={theme} changeTheme={changeTheme} changeMusic={nextSong} />
-        </Guard>
-        <Guard name="numbers">
-          <Headline />
         </Guard>
         <Guard name="ribbons">
           <Ribbons {...RIBBONS_TOP} />

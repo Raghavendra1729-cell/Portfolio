@@ -73,13 +73,6 @@
     opacity: 0.8;
     font-weight: 700;
   }
-  /* the two number tiles stack, so each number can be as wide as the phone allows */
-  .headline {
-    flex-direction: column;
-  }
-  .headline button {
-    flex: none;
-  }
   .pr {
     grid-template-columns: 1fr auto;
   }

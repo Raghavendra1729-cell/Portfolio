@@ -5,6 +5,10 @@
   height: clamp(150px, 17vw, 260px);
   pointer-events: none;
 }
+/* the first pair lies over the bottom edge of the cover, so snow and leaves land behind it */
+.hero + .ribbons {
+  margin-top: clamp(-104px, -7vw, -60px);
+}
 .ribbon {
   position: absolute;
   left: -4vw;

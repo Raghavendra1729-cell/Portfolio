@@ -80,7 +80,7 @@ export function Work() {
   return (
     <section className="work" id="work" ref={ref}>
       <SectionHead title="Selected work">
-        Six projects I learned the most from. {pressWord} a card to flip it and read how it works.
+        Three projects I learned the most from. {pressWord} a card to flip it and read how it works.
       </SectionHead>
       <div className="stack">
         {projects.map((project, i) => (

@@ -280,12 +280,17 @@ export const projects: Project[] = [
   {
     id: 'diablo',
     title: 'Diablo',
-    line: 'A chat assistant that answers questions about my projects.',
+    line: 'A chat and voice agent that answers questions about my projects.',
     year: '2026',
-    tags: ['FastAPI', 'Qdrant', 'Live tools'],
+    tags: ['FastAPI', 'Qdrant', 'Voice agent'],
     detail:
-      'You can ask it about my projects, code or coding profiles. It looks things up in my GitHub repos and lists the files it used. It can also book a call with me. The model calls go through my LLM Gateway.',
-    stats: ['Ratings and GitHub data fetched live', 'Books calls through Cal.com'],
+      'You can ask it about my projects, code or coding profiles. It looks things up in my GitHub repos and lists the files it used. It can also book a call with me, and it has a voice endpoint so it can answer a phone call. The model calls go through my LLM Gateway.',
+    stats: [
+      'Searches 29 of my repos',
+      'Source lookup 69 ms, was 483',
+      'Right tool in 26 of 26 tests',
+      '1000+ automated tests',
+    ],
     links: [
       { label: 'Talk to it', href: 'https://diablo-raghav.duckdns.org' },
       { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Diablo' },
@@ -301,7 +306,12 @@ export const projects: Project[] = [
     tags: ['Redis', 'PostgreSQL', 'Docker'],
     detail:
       'Two of my projects call AI models and share one small credit, so I wanted one place that counts what each of them uses. It checks the key, applies the limits and passes the request on. If one provider is down, it tries the next.',
-    stats: ['Rate limits and a daily budget', 'Switches provider when one is down'],
+    stats: [
+      '400 requests a second, load tested',
+      'About 2 ms added per request',
+      '1,501 of 1,501 in failover test',
+      'Bad release rolled back in 21 s',
+    ],
     links: [
       { label: 'Open the live dashboard', href: 'https://gateway-raghav.duckdns.org' },
       { label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/llm-gateway' },
@@ -317,54 +327,38 @@ export const projects: Project[] = [
     tags: ['Apple MLX', 'FastAPI', 'React'],
     detail:
       "I wanted to understand how tools like Ollama serve many people at once, so I wrote a small one on Apple's MLX. The model code comes from the mlx-lm library, and I wrote the part that runs several requests together. Long prompts are still slow.",
-    stats: ['157 tokens a second with 8 users on an M2', 'New requests can join while others run'],
+    stats: [
+      '157 tokens a second on an M2',
+      '3.7x faster with batching',
+      'Cached prompt 0.12 s, was 2.4 s',
+      '420+ automated tests',
+    ],
     links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/sasta-ollama' }],
     viz: 'tokens',
     repo: 'sasta-ollama',
-  },
-  {
-    id: 'http-server',
-    title: 'HTTP/1.1 server',
-    line: 'A small web server written with plain Python sockets.',
-    year: '2026',
-    tags: ['Python', 'Sockets', 'Thread pool'],
-    detail:
-      'I wrote it to learn what a web framework does for me. Ten worker threads share the connections, and it handles keep-alive, sending big files in chunks, and rejecting unsafe paths like ../',
-    stats: ['10 worker threads', '18 checks run by 3 clients at once'],
-    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/Multithreaded-Http-Server' }],
-    viz: 'server',
-    repo: 'Multithreaded-Http-Server',
-  },
-  {
-    id: 'placetrack',
-    title: 'PlaceTrack',
-    line: 'A simple job tracker I used to learn Docker, Kubernetes and CI/CD.',
-    year: '2026',
-    tags: ['Docker', 'Kubernetes', 'GitHub Actions'],
-    detail:
-      'My DevOps course project. Every push runs the tests, builds the Docker images and scans them for known security problems. The first scan failed on both images, so I had to upgrade old packages until they passed.',
-    stats: ['16 automated tests', '5 pipeline jobs'],
-    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/placetrack-devops-capstone' }],
-    viz: 'pipeline',
-    repo: 'placetrack-devops-capstone',
-  },
-  {
-    id: 'browser-agent',
-    title: 'Browser agent',
-    line: 'A program that looks at a web page and clicks through it with a vision model.',
-    year: '2026',
-    tags: ['Python', 'Playwright', 'Vision model'],
-    detail:
-      'It takes a screenshot, a vision model picks one action like a click or typing, and Playwright does it. It used to get stuck in loops, so I added a 25-step limit and made it stop when it repeats itself.',
-    stats: ['25-step safety limit', '7 actions to choose from'],
-    links: [{ label: 'See the code', href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT' }],
-    viz: 'agent',
-    repo: 'WEB-AUTOMATION-AGENT',
   },
 ]
 
 // Shown as a plain list under the cards
 export const moreProjects = [
+  {
+    title: 'HTTP/1.1 server',
+    line: 'A small web server written with plain Python sockets',
+    stack: 'Python, sockets',
+    href: 'https://github.com/Raghavendra1729-cell/Multithreaded-Http-Server',
+  },
+  {
+    title: 'PlaceTrack',
+    line: 'Job tracker from my DevOps course, with CI/CD and Kubernetes',
+    stack: 'Docker, Kubernetes, Terraform',
+    href: 'https://github.com/Raghavendra1729-cell/placetrack-devops-capstone',
+  },
+  {
+    title: 'Browser agent',
+    line: 'Looks at a web page and clicks through it with a vision model',
+    stack: 'Python, Playwright',
+    href: 'https://github.com/Raghavendra1729-cell/WEB-AUTOMATION-AGENT',
+  },
   {
     title: 'Typeahead',
     line: 'Search suggestions with a cache spread over three Redis servers',
@@ -466,8 +460,8 @@ export const bio = [
 ]
 
 export const facts = [
-  ['Scaler School of Technology, 2024 to 2028', 'CGR 9.07'],
-  ['BITS Pilani, BSc (Hons) Computer Science, 2024 to 2028', 'CGPA 8.9'],
+  ['Scaler School of Technology, 2024 to 2028', 'CGR 9.03'],
+  ['BITS Pilani, BSc (Hons) Computer Science, 2024 to 2028', 'CGPA 8.93'],
   ['Hostel Hub, hackathon', '7th of 150+ teams'],
   ['Looking for', 'Backend, AI engineering, AI infrastructure and FDE roles'],
 ]

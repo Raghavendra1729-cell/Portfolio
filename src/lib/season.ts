@@ -1,15 +1,18 @@
-// This visit's random look, and how each look moves. App puts the look on <html data-season="...">, and the pieces that
+// The look this visit opens in, and how each look moves. App puts the look on <html data-season="...">, and the pieces that
 // animate with GSAP look it up here when they run. The look of the type is in styles/seasons.css.
-import { drawLook, type Look } from '../data'
+import { choiceOf, DEFAULT_LOOK, drawLook, isLook, type Look } from '../data'
 import { saved } from './storage'
 
-// The random look for this visit, never the one that was on screen last time (pf2-look, kept by
-// useSettings). Drawn once per page load, outside React, so Strict Mode cannot draw twice.
+// The look for this visit: the one the visitor picked, or winter. With "Surprise me" on it is a random
+// one, never the one that was on screen last time (pf2-look, kept by useSettings). Worked out once per
+// page load, outside React, so Strict Mode cannot draw twice.
 export const visitLook: Look = (() => {
   try {
-    return drawLook(saved('look'))
+    const choice = choiceOf(saved('season'))
+    if (isLook(choice)) return choice
+    return choice === 'random' ? drawLook(saved('look')) : DEFAULT_LOOK
   } catch {
-    return drawLook()
+    return DEFAULT_LOOK
   }
 })()
 

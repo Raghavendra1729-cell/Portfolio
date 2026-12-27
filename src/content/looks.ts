@@ -40,10 +40,14 @@ export const LOOKS: LookInfo[] = [
   },
 ]
 
+// the look the site opens in until the visitor picks something else
+export const DEFAULT_LOOK: Look = 'winter'
+
 export const isLook = (value: string): value is Look => LOOKS.some((look) => look.id === value)
 // What a saved pf2-season value means. Nothing saved, or anything else (an old 'auto', a look that
-// no longer exists, edited by hand), means a random look on every visit.
-export const choiceOf = (value: string): LookChoice => (isLook(value) || value === 'none' ? value : 'random')
+// no longer exists, edited by hand), means the default look.
+export const choiceOf = (value: string): LookChoice =>
+  isLook(value) || value === 'none' || value === 'random' ? value : DEFAULT_LOOK
 
 export const lookInfo = (id: Look): LookInfo => LOOKS.find((look) => look.id === id) ?? LOOKS[0]
 

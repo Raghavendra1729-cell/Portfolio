@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { choiceOf, isLook, lookAfter, lookInfo, type Falling, type Look, type LookChoice } from '../data'
+import { choiceOf, DEFAULT_LOOK, isLook, lookAfter, lookInfo, type Falling, type Look, type LookChoice } from '../data'
 import { visitLook } from '../lib/season'
 import { visitSong } from '../lib/songs'
 import { keep, saved } from '../lib/storage'
@@ -15,7 +15,7 @@ export function useSettings() {
   // the song chosen for the visitor: the draw in lib/songs.ts, then whatever Next, Shuffle or the
   // end of a song moved on to. It is not saved, so it never overwrites a pick.
   const [visitorSong, setVisitorSong] = useState(visitSong)
-  // the look shown when the visitor has not picked one: this visit's random look
+  // the look shown while the choice is 'random' or 'none', which do not name one
   const [drawn, setDrawn] = useState(visitLook)
 
   const look = isLook(choice) ? choice : drawn
@@ -23,10 +23,10 @@ export function useSettings() {
   const falling: Falling = nothingFalling ? 'none' : look
   const own = lookInfo(look)
 
-  // the key is still called season, so a choice saved earlier keeps working. A random look is the
-  // default, so saving nothing already means it.
-  useEffect(() => keep('season', choice === 'random' ? '' : choice), [choice])
-  // remembered so that the next visit's draw is a different one
+  // the key is still called season, so a choice saved earlier keeps working. Saving nothing
+  // already means the default look.
+  useEffect(() => keep('season', choice === DEFAULT_LOOK ? '' : choice), [choice])
+  // remembered so that the next draw of "Surprise me" is a different one
   useEffect(() => keep('look', look), [look])
   useEffect(() => keep('theme', themePick), [themePick])
   useEffect(() => keep('pack', packPick), [packPick])

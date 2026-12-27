@@ -37,7 +37,7 @@ export type GitHubData = { repos: number; prs: PullRequest[] }
 export type Season = 'winter' | 'spring' | 'monsoon' | 'autumn'
 // every look is a season
 export type Look = Season
-// 'random' draws a look on every visit, 'none' is "Nothing falling" (a random look without its particles)
+// 'random' ("Surprise me") draws a look on every visit, 'none' is "Nothing falling" (a look without its particles)
 export type LookChoice = Look | 'random' | 'none'
 // what falls over the cover: a season, or 'none' for "Nothing falling"
 export type Falling = Season | 'none'

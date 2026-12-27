@@ -1,6 +1,6 @@
 // Which song plays: the draw for this visit, the order "Next" walks, and the groups shown in
 // "Look and sound".
-import { choiceOf, isLook, lookInfo, LOOKS, type Look } from '../data'
+import { lookInfo, LOOKS, type Look } from '../data'
 import { SONGS } from '../sound'
 import { visitLook } from './season'
 import { keep, saved } from './storage'
@@ -12,17 +12,14 @@ export const draw = (look: Look, not = '') => {
   return list[Math.floor(Math.random() * list.length)] ?? songs[0]
 }
 
-// The look is the one the visitor saved, or else this visit's random one (lib/season.ts). The song is
-// drawn per visit: the look's signature song on a browser's first visit, after that a random one of
+// The song is drawn per visit, from the look this visit opens in (lib/season.ts): the look's signature song on a browser's first visit, after that a random one of
 // the look's songs, never the same as last visit. The last draw is kept in pf2-drawn, apart from
 // pf2-song (a song the visitor picked, which always wins). This runs once per page load, outside
 // React, so Strict Mode cannot draw twice.
 export const visitSong = (() => {
   try {
-    const choice = choiceOf(saved('season'))
-    const look = isLook(choice) ? choice : visitLook
     const last = saved('drawn')
-    const id = last ? draw(look, last) : lookInfo(look).songs[0]
+    const id = last ? draw(visitLook, last) : lookInfo(visitLook).songs[0]
     keep('drawn', id)
     return id
   } catch {

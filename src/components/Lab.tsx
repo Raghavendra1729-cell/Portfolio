@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
-import { isLook, lookInfo, LOOKS, type Look, type LookChoice } from '../data'
+import { lookInfo, LOOKS, type Look, type LookChoice } from '../data'
 import { useEscape } from '../hooks/useEscape'
 import { songGroups, type SongGroup } from '../lib/songs'
 import { PACKS, songById, songName } from '../sound'
@@ -57,8 +57,8 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
   }, [open, opener])
   if (!open) return null
 
-  // on until the visitor picks a look
-  const surprise = !isLook(look.choice)
+  // off until the visitor turns it on
+  const surprise = look.choice === 'random'
   const nothingFalling = look.choice === 'none'
   const nameOf = (id: Look) => lookInfo(id).name.toLowerCase()
   return (
@@ -69,8 +69,8 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
         <button onClick={() => close(true)}>Close</button>
       </div>
       <p className="lab-note">
-        Every visit opens in one of the four seasons, picked at random. Pick a look and it stays instead. Your look,
-        song and click sound are saved in this browser.
+        The site opens in winter. Pick another look and it stays for your next visit, or turn on "Surprise me" for a
+        random one each time. Your look, song and click sound are saved in this browser.
       </p>
 
       <h3>Look</h3>
@@ -97,7 +97,7 @@ export function Lab({ open, close, opener, look, actions }: LabProps) {
         ))}
       </div>
       <div className="chips">
-        <button {...chosen(nothingFalling)} onClick={() => actions.chooseLook(nothingFalling ? 'random' : 'none')}>
+        <button {...chosen(nothingFalling)} onClick={() => actions.chooseLook(nothingFalling ? look.look : 'none')}>
           Nothing falling
         </button>
       </div>

@@ -51,7 +51,7 @@ export const experience = [
 ]
 
 // The two big lines on the cover
-export const cover = ['I build backends', 'and AI tools.']
+export const cover = ['Building backend', 'and AI systems.']
 
 // To add a photo to a tile: put the file in public/achievements and write its path in image,
 // e.g. '/achievements/deans-2025.jpg'

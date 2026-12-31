@@ -30,7 +30,8 @@
 }
 .cover .giant {
   text-align: left;
-  padding: 0.05em 0 0.14em;
+  /* the space below is for the tails of g and y, which are cut off with less */
+  padding: 0.05em 0 0.17em;
 }
 .hero-who {
   display: grid;
